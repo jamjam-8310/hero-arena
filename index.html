@@ -488,6 +488,12 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 #brDead .btn{margin:6px 0 0}
 #hud.brm #skA{bottom:16px}
 @media (max-width:600px){#brMap{width:110px;height:110px}#brStat{width:110px;top:calc(env(safe-area-inset-top) + 126px);font-size:11.5px}#brFeed{top:calc(env(safe-area-inset-top) + 186px)}#brFeed div{font-size:10.5px}}
+#brCards{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%) scale(.85);width:min(560px,92vw);background:rgba(14,19,30,.94);border:2px solid #ffd36a;border-radius:16px;padding:12px;opacity:0;transition:opacity .35s,transform .35s;text-align:center}
+#brCards.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#brCards[hidden]{display:none}
+#brCards h4{margin:0 0 8px;font:800 17px "Noto Sans KR",sans-serif;color:#ffd36a}
+#brCards div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#brCards span{display:flex;flex-direction:column;padding:5px 10px;border-radius:10px;background:#1c2436;border:1px solid #3d4860;min-width:88px}
+#brCards b{color:#fff;font:800 14px "Noto Sans KR",sans-serif}#brCards small{color:#a9b1c2;font:600 10.5px "Noto Sans KR",sans-serif}
 </style>
 </head>
 <body>
@@ -549,7 +555,7 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v22 · 🪂 배틀로얄 50인 · 11월 29일</div>
+<div id="verTag">v22.1 · 🪂 배틀로얄 (지형 충돌 · 시작 카드) · 11월 29일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -628,7 +634,7 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 <div id="gres" class="center" hidden><div class="box"><h2 class="disp" id="grT"></h2><p id="grMsg" style="margin:0 0 10px;color:#cfc7b4;text-align:center;line-height:1.6"></p><button class="btn" id="grAgain">다시 도전 ↻</button><button class="btn alt" id="grBack">길드로</button></div></div>
 <div id="roul" hidden><div class="rbox"><h3>🎰 필드 룰렛</h3><div class="rwin"><div id="rReel"></div><i class="rmark"></i></div><div id="rRes"></div></div></div>
 <div id="cmt" aria-live="polite"></div>
-<div id="brHud" hidden><div id="brOut"></div><canvas id="brMap" width="150" height="150"></canvas><div id="brStat"><span id="brAlive"></span><span id="brKills"></span><span id="brZoneT"></span></div><div id="brFeed"></div><div id="brToast"></div></div>
+<div id="brHud" hidden><div id="brOut"></div><canvas id="brMap" width="150" height="150"></canvas><div id="brStat"><span id="brAlive"></span><span id="brKills"></span><span id="brZoneT"></span></div><div id="brFeed"></div><div id="brToast"></div><div id="brCards" hidden></div></div>
 <div id="brDead" hidden><h3 id="brDeadT"></h3><p id="brDeadM"></p><button class="btn" id="brSpec">👀 다른 사람 관전하기</button><button class="btn alt" id="brLeave">🚪 나가기</button></div>
 <div id="brPanel" class="center" hidden><div class="box netbox shopbox gbox"><div class="shophead"><h2 class="disp">🪂 배틀로얄</h2></div><div id="bpBody" class="gbody"></div><div class="shopfoot"><button class="btn alt" id="bpClose">닫기</button></div></div></div>
 <div id="spec" class="center" hidden><div class="box netbox shopbox gbox"><div class="shophead"><h2 class="disp">📺 AI 5인 난투 구경</h2></div><div id="sBody" class="gbody"></div><div class="shopfoot"><button class="btn alt" id="spClose">닫기</button></div></div></div>
@@ -2501,7 +2507,7 @@ function updatePlayer(pl,dt){setCur(pl);
   if(ultReady&&Math.random()<.35)embers(P.pos,hero.glow,1,.9,.35);
 }
 function update(dt){
-  for(const pl of players){if(TEAM&&TEAM.br&&pl.far){if(!NET.on||NET.host)brFar(pl,dt);continue;}updatePlayer(pl,dt);if(state!=='play')return;}emoTick(dt);
+  for(const pl of players){if(TEAM&&TEAM.br&&pl.far){if(!NET.on||NET.host)brFar(pl,dt);continue;}updatePlayer(pl,dt);if(TEAM&&TEAM.br&&!pl.down)brCollide(pl.pos);if(state!=='play')return;}emoTick(dt);
   // 적
   if(!pvp)for(const e of enemies){
     if(e.dead){e.dying-=dt;e.mesh.scale.setScalar(Math.max(e.dying/.35,.01));e.mesh.rotation.y+=dt*10;if(e.dying<=0){scene.remove(e.mesh);dispose(e.mesh);e.gone=true;}continue;}
@@ -5775,13 +5781,13 @@ function brWorldBuild(seed){brWorldClear();const rng=mulberry(seed),R=BR.R,G=new
   const sand=new THREE.Mesh(new THREE.RingGeometry(R+30,R+48,96).rotateX(-PI/2),std(0xcdb27a,{roughness:1}));sand.position.y=.015;G.add(sand);
   const im=(geo,mat,n,place)=>{const m=new THREE.InstancedMesh(geo,mat,n),d=new THREE.Object3D();for(let i=0;i<n;i++){place(d,i);d.updateMatrix();m.setMatrixAt(i,d.matrix);}G.add(m);return m;};
   const pts=n=>{const a=[];for(let i=0;i<n;i++){const an=rng()*TAU,r=Math.sqrt(rng())*R*.97;a.push([Math.sin(an)*r,Math.cos(an)*r]);}return a;};
-  const tp=pts(260),sc=tp.map(()=>.8+rng()*.9);
+  const tp=pts(260),sc=tp.map(()=>.8+rng()*.9);BR.col=[];BR.grid=new Map();
   im(new THREE.CylinderGeometry(.25,.35,2,6),std(0x5a3a22),tp.length,(d,i)=>{d.position.set(tp[i][0],sc[i],tp[i][1]);d.scale.setScalar(sc[i]);d.rotation.set(0,0,0);});
   im(new THREE.ConeGeometry(1.5,3.6,7),std(0x2f6a32,{roughness:.9}),tp.length,(d,i)=>{d.position.set(tp[i][0],sc[i]*3.2,tp[i][1]);d.scale.setScalar(sc[i]);});
   const rp=pts(120),rs=rp.map(()=>.6+rng()*1.6);im(new THREE.DodecahedronGeometry(1,0),std(0x7a7a80,{roughness:1}),rp.length,(d,i)=>{d.position.set(rp[i][0],rs[i]*.35,rp[i][1]);d.scale.setScalar(rs[i]);d.rotation.set(rng()*3,rng()*3,0);});
-  const hp=pts(26);hp.forEach(([x,z])=>{const h=new THREE.Group();h.add(mk(new THREE.BoxGeometry(5,3,5),std(0x9a7a5a),0,1.5,0),mk(new THREE.ConeGeometry(4.2,2.4,4),std(0xa04a3a),0,4.2,0));h.children[1].rotation.y=PI/4;h.position.set(x,0,z);h.rotation.y=rng()*TAU;G.add(h);});
-  BR.crates=pts(190).map(([x,z])=>({x,z,on:true}));
-  BR.cIM=im(new THREE.BoxGeometry(.9,.9,.9),new THREE.MeshStandardMaterial({color:0xffc04a,emissive:0x7a4a08,roughness:.5}),BR.crates.length,(d,i)=>{d.position.set(BR.crates[i].x,.45,BR.crates[i].z);d.rotation.set(0,rng()*3,0);d.scale.setScalar(1);});
+  tp.forEach(([x,z],i)=>brAddCol(x,z,.45*sc[i]+.15));rp.forEach(([x,z],i)=>brAddCol(x,z,rs[i]*.85));
+  const hp=pts(26);hp.forEach(([x,z])=>{brAddCol(x,z,3.4);const h=new THREE.Group();h.add(mk(new THREE.BoxGeometry(5,3,5),std(0x9a7a5a),0,1.5,0),mk(new THREE.ConeGeometry(4.2,2.4,4),std(0xa04a3a),0,4.2,0));h.children[1].rotation.y=PI/4;h.position.set(x,0,z);h.rotation.y=rng()*TAU;G.add(h);});
+  BR.crates=[];
   const zw=new THREE.Mesh(new THREE.CylinderGeometry(1,1,40,96,1,true),new THREE.MeshBasicMaterial({color:0x3a8aff,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));zw.position.y=20;G.add(zw);
   const nr=new THREE.Mesh(new THREE.RingGeometry(.985,1,128).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6,depthWrite:false}));nr.position.y=.06;G.add(nr);
   BR.zw=zw;BR.nr=nr;
@@ -5791,11 +5797,18 @@ function brWorldBuild(seed){brWorldClear();const rng=mulberry(seed),R=BR.R,G=new
   BR.zone=z;z.next=z.list[0].to;z.dps=1;
   ARENA_G.visible=false;ARENA=BR.R+30;sun.castShadow=false;scene.fog.near=45;scene.fog.far=130;try{scene.background.setHex(0x223348);scene.fog.color.setHex(0x223348);}catch(e){}
   $('#brHud').hidden=false;BR.result=false;}
-function brWorldClear(){if(BR.world){scene.remove(BR.world);BR.world.traverse(o=>{if(o.geometry)o.geometry.dispose();});BR.world=null;}
+function brWorldClear(){BR.grid=null;BR.col=[];try{$('#brCards').hidden=true;}catch(e){}if(BR.world){scene.remove(BR.world);BR.world.traverse(o=>{if(o.geometry)o.geometry.dispose();});BR.world=null;}
   ARENA_G.visible=true;ARENA=22;sun.castShadow=true;scene.fog.near=32;scene.fog.far=70;BR.zone=null;$('#brHud').hidden=true;$('#brDead').hidden=true;$('#brOut').style.opacity=0;$('#brFeed').innerHTML='';}
+function brAddCol(x,z,r){const c={x,z,r};BR.col.push(c);for(let gx=Math.floor((x-r-1)/10);gx<=Math.floor((x+r+1)/10);gx++)for(let gz=Math.floor((z-r-1)/10);gz<=Math.floor((z+r+1)/10);gz++){const k=gx+','+gz;if(!BR.grid.has(k))BR.grid.set(k,[]);BR.grid.get(k).push(c);}}
+function brCollide(p,rad=.55){if(!BR.grid)return false;const l=BR.grid.get(Math.floor(p.x/10)+','+Math.floor(p.z/10));if(!l)return false;let hit=false;
+  for(const c of l){const dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),m=c.r+rad;if(d<m){hit=true;if(d<1e-4){p.x+=m;continue;}p.x=c.x+dx/d*m;p.z=c.z+dz/d*m;}}return hit;}
+function brStuck(pl,dt){pl.brST=(pl.brST||0)+dt;if(pl.brST<1.6)return;pl.brST=0;const lp=pl.brLP;pl.brLP={x:pl.pos.x,z:pl.pos.z};if(lp&&Math.hypot(lp.x-pl.pos.x,lp.z-pl.pos.z)<1.2){const a=rnd(0,TAU);pl.brGoal=V(pl.pos.x+Math.sin(a)*12,0,pl.pos.z+Math.cos(a)*12);clampA(pl.brGoal,4);pl.brGoalT=3;}}
 function brSpawnPos(rng,n){const out=[];for(let i=0;i<n;i++){let best=null;for(let k=0;k<12;k++){const a=rng()*TAU,r=Math.sqrt(rng())*BR.R*.9,p=[Math.sin(a)*r,Math.cos(a)*r];const md=Math.min(1e9,...out.map(o=>Math.hypot(o[0]-p[0],o[1]-p[1])));if(!best||md>best.md)best={p,md};}out.push(best.p);}return out;}
 function brInit(){const rng=mulberry(TEAM.seed);if(TEAM.round===1||!BR.world)brWorldBuild(TEAM.seed);
-  const sp=brSpawnPos(mulberry(TEAM.seed+7),players.length);players.forEach((pl,i)=>{pl.pos.set(sp[i][0],0,sp[i][1]);pl.face=rng()*TAU;pl.mesh.rotation.y=pl.face;pl.brGoal=null;pl.far=false;pl.brPow=0;});
+  const sp=brSpawnPos(mulberry(TEAM.seed+7),players.length),hr=mulberry(TEAM.seed+13);let hi=0;const hn=players.filter(p=>TEAM.human[p.idx]).length;
+  players.forEach((pl,i)=>{if(TEAM.human[i]){const a=hi/Math.max(1,hn)*TAU+hr()*.6,r=14+hr()*26;sp[i]=[Math.sin(a)*r,Math.cos(a)*r];hi++;}else if(Math.hypot(sp[i][0],sp[i][1])<45){const a=Math.atan2(sp[i][0],sp[i][1]);sp[i]=[Math.sin(a)*(45+hr()*30),Math.cos(a)*(45+hr()*30)];}
+    pl.pos.set(sp[i][0],0,sp[i][1]);for(let k=0;k<4;k++)brCollide(pl.pos,.8);pl.face=rng()*TAU;pl.mesh.rotation.y=pl.face;pl.brGoal=null;pl.far=false;pl.brPow=10;
+    const cr=mulberry(TEAM.seed+pl.idx*101+3),got=[];for(let c=0;c<10;c++){const card=UPG[Math.floor(cr()*UPG.length)];try{card.f(pl);}catch(e){}got.push(card);}pl.hp=pl.max;if(i===TEAM.me)brStartCards(got);});
   TEAM.place={};pvpS.timer=1e9;pvpS.t=4;for(const pl of players)pl.lock=4;
   $('#hpA').innerHTML='';$('#hpB').innerHTML='';const me=players[TEAM.me];if(me&&me.ui)$('#hpA').appendChild(me.ui.box);
   banner(`🪂 배틀로얄 · ${players.length}명 · 최후의 1인이 되세요!`);$('.score small').textContent='생존';brHud(true);}
@@ -5817,8 +5830,7 @@ function brTick(dt){const z=BR.zone;if(!z)return;const auth=!NET.on||NET.host,me
     const f=TEAM.ai[pl.idx]&&ref.every(h=>d2(h.pos,pl.pos)>42)&&!(me&&me.down&&BR.spec===pl);
     if(f!==pl.far){pl.far=f;pl.mesh.visible=!f;if(pl.foot)pl.foot.g.visible=!f;if(f)NB.forEach(n=>keys[pl.bind[n][0]]=false);}
     if(pvpS.phase==='fight'&&!brInZone(pl.pos)){pl.hp-=z.dps*st;if(Math.random()<.3&&!pl.far)num(pl.pos,Math.round(z.dps*st),'pl');if(pl.hp<=0){pl.hp=0;pl.brZoneKO=true;setCur(null);teamKO(pl);setCur(players[TEAM.me]);}}
-    // 상자 줍기
-    for(let i=0;i<BR.crates.length;i++){const c=BR.crates[i];if(!c.on)continue;if(Math.abs(c.x-pl.pos.x)<1.6&&Math.abs(c.z-pl.pos.z)<1.6){const u=Math.floor(Math.random()*UPG.length);brLoot(i,pl.idx,u);if(NET.on)netEmit('brLoot',{i,s:pl.idx,u});break;}}}
+  }
   // 멀리 있는 AI끼리의 싸움 (보이지 않는 곳)
   BR.fT=(BR.fT||0)-st;if(BR.fT<=0&&pvpS.phase==='fight'){BR.fT=1.2;const fs=players.filter(p=>p.far&&!p.down);
     for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++){const a=fs[i],b=fs[j];if(a.down||b.down||d2(a.pos,b.pos)>10)continue;
@@ -5827,17 +5839,20 @@ function brTick(dt){const z=BR.zone;if(!z)return;const auth=!NET.on||NET.host,me
   brHud();}
 function brFar(pl,dt){if(pl.down)return;const z=BR.zone;if(!z)return;
   if(!pl.brGoal||d2(pl.pos,pl.brGoal)<2.5||(pl.brGoalT=(pl.brGoalT||0)-dt)<0)brPickGoal(pl);
-  const dx=pl.brGoal.x-pl.pos.x,dz=pl.brGoal.z-pl.pos.z,L=Math.hypot(dx,dz)||1,sp=(pl.hero.speed||6.5)*.8*dt;pl.pos.x+=dx/L*sp;pl.pos.z+=dz/L*sp;pl.face=Math.atan2(dx,dz);clampA(pl.pos,1);}
+  const dx=pl.brGoal.x-pl.pos.x,dz=pl.brGoal.z-pl.pos.z,L=Math.hypot(dx,dz)||1,sp=(pl.hero.speed||6.5)*.8*dt;pl.pos.x+=dx/L*sp;pl.pos.z+=dz/L*sp;pl.face=Math.atan2(dx,dz);clampA(pl.pos,1);brCollide(pl.pos);brStuck(pl,dt);}
 function brPickGoal(pl){const z=BR.zone,nx=z.ph<0?z.list[0].to:(z.next||[z.cx,z.cz,z.r]);pl.brGoalT=rnd(6,12);
   const inNext=Math.hypot(pl.pos.x-nx[0],pl.pos.z-nx[1])<nx[2]*.85;
-  if(inNext&&Math.random()<.6){let best=null,bd=40;for(const c of BR.crates)if(c.on){const d=Math.hypot(c.x-pl.pos.x,c.z-pl.pos.z);if(d<bd&&Math.hypot(c.x-nx[0],c.z-nx[1])<nx[2]){bd=d;best=c;}}if(best){pl.brGoal=V(best.x,0,best.z);return;}}
+  if(inNext&&Math.random()<.5){const a=rnd(0,TAU),r=rnd(6,20);pl.brGoal=V(pl.pos.x+Math.sin(a)*r,0,pl.pos.z+Math.cos(a)*r);clampA(pl.brGoal,4);return;}
   const a=rnd(0,TAU),r=Math.sqrt(Math.random())*Math.max(2,nx[2]*.75);pl.brGoal=V(nx[0]+Math.sin(a)*r,0,nx[1]+Math.cos(a)*r);}
-function brAiWalk(pl,set){if(!pl.brGoal||d2(pl.pos,pl.brGoal)<2.5||(pl.brGoalT||0)<0)brPickGoal(pl);pl.brGoalT=(pl.brGoalT||0)-.25;
+function brAiWalk(pl,set){brStuck(pl,.25);if(!pl.brGoal||d2(pl.pos,pl.brGoal)<2.5||(pl.brGoalT||0)<0)brPickGoal(pl);pl.brGoalT=(pl.brGoalT||0)-.25;
   const dx=pl.brGoal.x-pl.pos.x,dz=pl.brGoal.z-pl.pos.z,L=Math.hypot(dx,dz)||1,mx=dx/L,mz=dz/L;
   if(mx>.38)set('right',true);if(mx<-.38)set('left',true);if(mz>.38)set('down',true);if(mz<-.38)set('up',true);}
 function brLoot(i,s,u){const c=BR.crates[i];if(!c||!c.on)return;c.on=false;const d=new THREE.Object3D();d.position.set(c.x,-5,c.z);d.scale.setScalar(.001);d.updateMatrix();BR.cIM.setMatrixAt(i,d.matrix);BR.cIM.instanceMatrix.needsUpdate=true;
   const pl=players[s];if(!pl)return;const card=UPG[u%UPG.length];try{card.f(pl);}catch(e){}pl.brPow=(pl.brPow||0)+1;if(Math.random()<.4)pl.hp=Math.min(pl.max,pl.hp+pl.max*.25);
   if(!pl.far){ringBurst(V(c.x,0,c.z),0xffc04a,10,4,.4);}if(s===TEAM.me){brToast(`📦 ${card.n}: ${card.d}`);try{chimeSnd();}catch(e){}}}
+function brStartCards(got){const el=$('#brCards');const cnt={};got.forEach(c=>{cnt[c.n]=(cnt[c.n]||0)+1;});
+  el.innerHTML='<h4>🎁 시작 보너스 · 능력 카드 10장!</h4><div>'+Object.entries(cnt).map(([n,k])=>{const c=got.find(x=>x.n===n);return`<span title="${gEsc(c.d)}"><b>${gEsc(n)}${k>1?' ×'+k:''}</b><small>${gEsc(c.d)}</small></span>`;}).join('')+'</div>';
+  el.hidden=false;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(brStartCards.t);brStartCards.t=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.hidden=true,400);},6500);}
 let brToastT=null;function brToast(t){const el=$('#brToast');el.textContent=t;el.classList.add('on');clearTimeout(brToastT);brToastT=setTimeout(()=>el.classList.remove('on'),2600);}
 function brFeed(k,v){const f=$('#brFeed'),row=document.createElement('div');const nm=p=>{const s=document.createElement('b');s.textContent=cName(p);if(p&&p.idx===TEAM.me)s.className='me';return s;};
   if(k){row.append(nm(k),document.createTextNode(' 🗡️ '),nm(v));}else{row.append(nm(v),document.createTextNode(v&&v.brZoneKO?' 🌀 자기장에 탈락':' 💀 탈락'));}
@@ -5869,7 +5884,7 @@ let BRQ=null;
 function openBr(){if(!ACCT)return needAcct(openBr);BRQ=null;$('#brPanel').hidden=false;brPanelRender();}
 function closeBr(){if(BRQ&&!BRQ.started&&NET.sock&&NET.sock.connected)NET.sock.emit('brCancel');BRQ=null;$('#brPanel').hidden=true;idleT=0;}
 function brPanelRender(){const b=$('#bpBody'),h=HEROES[focus];b.innerHTML='';
-  b.appendChild(gEl(`<p class="gnote">넓은 섬에 <b>${BR.N}명</b>이 떨어져요! 📦 상자를 주워 강해지고, 🌀 파란 자기장 밖에 있으면 체력이 깎여요. 하얀 원이 다음 안전 구역! <b>마지막까지 살아남으면 1등</b>. 15초 동안 사람을 모으고, 빈자리는 AI가 채워요. 1등 💎30 · 3등 안 💎10 · 10등 안 💎5 · 킬마다 💎1</p>`));
+  b.appendChild(gEl(`<p class="gnote">넓은 섬에 <b>${BR.N}명</b>이 떨어져요! 사람은 섬 가운데쪽에서 시작해요. 시작할 때 🎁 <b>능력 카드 10장</b>을 랜덤으로 받아요! 나무·바위·집은 못 지나가요. 🌀 파란 자기장 밖에 있으면 체력이 깎여요. 하얀 원이 다음 안전 구역! <b>마지막까지 살아남으면 1등</b>. 15초 동안 사람을 모으고, 빈자리는 AI가 채워요. 1등 💎30 · 3등 안 💎10 · 10등 안 💎5 · 킬마다 💎1</p>`));
   const hr=gEl('<div class="gin" style="align-items:center"><span style="font-weight:700;color:#ffd36a;white-space:nowrap">내 영웅</span></div>');
   if(!BRQ){hr.appendChild(gBtn('◀','alt',()=>{netHeroStep(-1);brPanelRender();}));}hr.appendChild(gEl(`<b style="flex:1;text-align:center;font-size:17px">${gEsc(h.name)}</b>`));if(!BRQ)hr.appendChild(gBtn('▶','alt',()=>{netHeroStep(1);brPanelRender();}));b.appendChild(hr);
   if(BRQ){b.appendChild(gEl(`<div class="mcount disp" id="bpCount" style="text-align:center;margin-top:10px">모으는 중…</div>`));b.appendChild(gEl('<div class="mbar"><i id="bpBar"></i></div>'));b.appendChild(gBtn('취소','alt gbig',()=>{closeBr();openBr();}));}

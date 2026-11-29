@@ -494,6 +494,11 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 #brCards div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 #brCards span{display:flex;flex-direction:column;padding:5px 10px;border-radius:10px;background:#1c2436;border:1px solid #3d4860;min-width:88px}
 #brCards b{color:#fff;font:800 14px "Noto Sans KR",sans-serif}#brCards small{color:#a9b1c2;font:600 10.5px "Noto Sans KR",sans-serif}
+.deckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0}
+.dcard{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:12px;background:#151b28;border:1px solid #2d3750}
+.dcard.on{border-color:#ffd36a;background:#1f2536}.dcard b{font:800 14px "Noto Sans KR",sans-serif;color:#fff}.dcard small{font-size:11px;color:#a9b1c2;min-height:2.6em}
+.dctl{display:flex;align-items:center;justify-content:space-between;margin-top:3px}.dctl button{width:34px;height:30px;border-radius:8px;border:1px solid #3d4860;background:#0e131d;color:#fff;font-size:17px;cursor:pointer;padding:0}
+.dctl button:disabled{opacity:.3;cursor:default}.dctl em{font-style:normal;font:800 18px monospace;color:#ffd36a}
 </style>
 </head>
 <body>
@@ -555,7 +560,7 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v22.1 · 🪂 배틀로얄 (지형 충돌 · 시작 카드) · 11월 29일</div>
+<div id="verTag">v22.2 · 🃏 배틀로얄 카드 세팅 · 11월 29일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -2664,6 +2669,7 @@ function onNetEvent(d){if(!d)return;switch(d.t){
   case 'tround':if(!TEAM&&((MATCH&&!MATCH.started)||(DUEL&&DUEL.started)||(FFA&&FFA.lobby)||(BRQ&&BRQ.started))){NET.pend=d;break;}if(NET.on&&!NET.host&&TEAM){TEAM.round=d.r;TEAM.wins=d.w;TEAM.ai=d.ai;if(d.hu)TEAM.human=d.hu;if(d.f!=null)TEAM.field=d.f;if(d.sd!=null)TEAM.seed=d.sd;teamRound(d.ids);}break;
   case 'tend':if(NET.on&&!NET.host&&TEAM&&pvpS&&state==='play'){TEAM.wins=d.wins;pvpS.wins=d.wins;teamEndFx(d.w,d.why);}break;
   case 'tover':if(NET.on&&!NET.host&&TEAM){TEAM.wins=d.w;TEAM.st=d.st;teamShowOver();}break;
+  case 'brDeck':if(TEAM&&TEAM.br||BRQ)onBrDeck(d);break;
   case 'brLoot':if(TEAM&&TEAM.br&&NET.on&&!NET.host)brLoot(d.i,d.s,d.u);break;
   case 'cmt':if(NET.on&&!NET.host&&d.x)cmtShow(String(d.x).slice(0,120));break;
   case 'ffaGo':if(FFA&&FFA.lobby&&NET.sock)ffaBegin(d);break;
@@ -5768,7 +5774,7 @@ function specStart(){closeSpec();$('#menu').hidden=true;TEAM_NAMES={};if(NET.on)
 $('#specBtn').onclick=openSpec;$('#spClose').onclick=closeSpec;
 
 /* ── 🪂 배틀로얄 ── */
-const BR={N:50,R:220,world:null,zone:null,crates:[],cIM:null,feedT:0,near:0,mm:null,fx:{},result:false};
+const BR={decks:{},myDeck:null,N:50,R:220,world:null,zone:null,crates:[],cIM:null,feedT:0,near:0,mm:null,fx:{},result:false};
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 // 자기장 단계: [기다림(초), 줄어드는 시간(초), 다음 반지름, 바깥 피해(초당)]
 const BR_PH=[[35,30,140,3],[30,25,85,5],[25,20,50,8],[20,18,26,12],[18,15,12,18],[15,15,4,26],[12,20,0,40]];
@@ -5807,14 +5813,17 @@ function brSpawnPos(rng,n){const out=[];for(let i=0;i<n;i++){let best=null;for(l
 function brInit(){const rng=mulberry(TEAM.seed);if(TEAM.round===1||!BR.world)brWorldBuild(TEAM.seed);
   const sp=brSpawnPos(mulberry(TEAM.seed+7),players.length),hr=mulberry(TEAM.seed+13);let hi=0;const hn=players.filter(p=>TEAM.human[p.idx]).length;
   players.forEach((pl,i)=>{if(TEAM.human[i]){const a=hi/Math.max(1,hn)*TAU+hr()*.6,r=14+hr()*26;sp[i]=[Math.sin(a)*r,Math.cos(a)*r];hi++;}else if(Math.hypot(sp[i][0],sp[i][1])<45){const a=Math.atan2(sp[i][0],sp[i][1]);sp[i]=[Math.sin(a)*(45+hr()*30),Math.cos(a)*(45+hr()*30)];}
-    pl.pos.set(sp[i][0],0,sp[i][1]);for(let k=0;k<4;k++)brCollide(pl.pos,.8);pl.face=rng()*TAU;pl.mesh.rotation.y=pl.face;pl.brGoal=null;pl.far=false;pl.brPow=10;
-    const cr=mulberry(TEAM.seed+pl.idx*101+3),got=[];for(let c=0;c<10;c++){const card=UPG[Math.floor(cr()*UPG.length)];try{card.f(pl);}catch(e){}got.push(card);}pl.hp=pl.max;if(i===TEAM.me)brStartCards(got);});
-  TEAM.place={};pvpS.timer=1e9;pvpS.t=4;for(const pl of players)pl.lock=4;
+    pl.pos.set(sp[i][0],0,sp[i][1]);for(let k=0;k<4;k++)brCollide(pl.pos,.8);pl.face=rng()*TAU;pl.mesh.rotation.y=pl.face;pl.brGoal=null;pl.far=false;pl.brPow=10;pl.brCardsOn=false;
+    if(i===TEAM.me){const deck=BR.myDeck||brSeedDeck(i);brStartCards(brApplyDeck(pl,deck));if(NET.on)netEmit('brDeck',{s:i,d:deck});}
+    else if(TEAM.human[i]&&NET.on){if(BR.decks[i])brApplyDeck(pl,BR.decks[i]);else pl.brNeed=true;}
+    else brApplyDeck(pl,brSeedDeck(i));});
+  BR.deckDone=false;TEAM.place={};pvpS.timer=1e9;pvpS.t=4;for(const pl of players)pl.lock=4;
   $('#hpA').innerHTML='';$('#hpB').innerHTML='';const me=players[TEAM.me];if(me&&me.ui)$('#hpA').appendChild(me.ui.box);
   banner(`🪂 배틀로얄 · ${players.length}명 · 최후의 1인이 되세요!`);$('.score small').textContent='생존';brHud(true);}
 function brHumans(){return players.filter(p=>TEAM.human[p.idx]&&!p.down);}
 function brInZone(p){const z=BR.zone;return Math.hypot(p.x-z.cx,p.z-z.cz)<=z.r;}
 function brTick(dt){const z=BR.zone;if(!z)return;const auth=!NET.on||NET.host,me=players[TEAM.me];
+  if(pvpS.phase==='fight'&&!BR.deckDone){BR.deckDone=true;for(const pl of players)if(!pl.brCardsOn)brApplyDeck(pl,BR.decks[pl.idx]||brSeedDeck(pl.idx));}
   // 자기장
   if(pvpS.phase==='fight'){z.t-=dt;const L=z.list[Math.max(0,z.ph)];
     if(z.ph<0){if(z.t<=0){z.ph=0;z.shr=false;z.t=z.list[0].w;z.dps=z.list[0].dps;brToast('⚠️ 자기장이 곧 줄어들어요! 하얀 원 안으로 가세요');}}
@@ -5853,6 +5862,28 @@ function brLoot(i,s,u){const c=BR.crates[i];if(!c||!c.on)return;c.on=false;const
 function brStartCards(got){const el=$('#brCards');const cnt={};got.forEach(c=>{cnt[c.n]=(cnt[c.n]||0)+1;});
   el.innerHTML='<h4>🎁 시작 보너스 · 능력 카드 10장!</h4><div>'+Object.entries(cnt).map(([n,k])=>{const c=got.find(x=>x.n===n);return`<span title="${gEsc(c.d)}"><b>${gEsc(n)}${k>1?' ×'+k:''}</b><small>${gEsc(c.d)}</small></span>`;}).join('')+'</div>';
   el.hidden=false;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(brStartCards.t);brStartCards.t=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.hidden=true,400);},6500);}
+/* 🃏 배틀로얄 시작 카드 세팅 */
+const BR_DECK_MAX=3;
+function brDeckLoad(){try{const d=JSON.parse(localStorage.getItem('heroArenaBrDeck')||'[]');return Array.isArray(d)?d.filter(i=>Number.isInteger(i)&&i>=0&&i<UPG.length).slice(0,10):[];}catch(e){return[];}}
+function brDeckSave(d){try{localStorage.setItem('heroArenaBrDeck',JSON.stringify(d));}catch(e){}}
+function brDeckCount(d,i){return d.filter(x=>x===i).length;}
+function brDeckFill(d){d=d.slice(0,10);let guard=0;while(d.length<10&&guard++<500){const i=Math.floor(Math.random()*UPG.length);if(brDeckCount(d,i)<BR_DECK_MAX)d.push(i);}return d;}
+function brDeckUi(b){const d=brDeckLoad(),lock=!!BRQ;
+  b.appendChild(gEl(`<p class="gsec">🃏 시작 카드 세팅 <span style="color:${d.length===10?'#5ad46a':'#a9b1c2'}">${d.length} / 10</span></p>`));
+  b.appendChild(gEl(`<p class="gnote">시작할 때 받을 능력 카드 10장을 골라요. 한 종류는 최대 ${BR_DECK_MAX}장! 덜 고르면 빈칸은 랜덤으로 채워요. 고른 카드는 저장돼요.</p>`));
+  const g=gEl('<div class="deckgrid"></div>');
+  UPG.forEach((c,i)=>{const n=brDeckCount(d,i),el=document.createElement('div');el.className='dcard'+(n?' on':'');
+    el.innerHTML=`<b>${gEsc(c.n)}</b><small>${gEsc(c.d)}</small><div class="dctl"><button type="button" class="dm"${lock||!n?' disabled':''}>−</button><em>${n}</em><button type="button" class="dp"${lock||n>=BR_DECK_MAX||d.length>=10?' disabled':''}>＋</button></div>`;
+    el.querySelector('.dm').onclick=()=>{const x=brDeckLoad(),k=x.lastIndexOf(i);if(k>=0)x.splice(k,1);brDeckSave(x);brPanelRender();};
+    el.querySelector('.dp').onclick=()=>{const x=brDeckLoad();if(x.length<10&&brDeckCount(x,i)<BR_DECK_MAX){x.push(i);brDeckSave(x);}brPanelRender();};
+    g.appendChild(el);});
+  b.appendChild(g);
+  if(!lock){const row=gEl('<div class="gin"></div>');const r1=gBtn('🎲 빈칸 랜덤 채우기','alt',()=>{brDeckSave(brDeckFill(brDeckLoad()));brPanelRender();});const r2=gBtn('🗑️ 비우기','alt',()=>{brDeckSave([]);brPanelRender();});r1.style.flex=r2.style.flex='1';row.append(r1,r2);b.appendChild(row);}}
+function brApplyDeck(pl,deck){if(!pl||pl.brCardsOn)return[];const got=[];for(const i of deck){const c=UPG[i];if(!c)continue;try{c.f(pl);}catch(e){}got.push(c);}pl.hp=pl.max;pl.brCardsOn=true;return got;}
+function brSeedDeck(idx){const cr=mulberry(TEAM.seed+idx*101+3),d=[];let guard=0;while(d.length<10&&guard++<300){const i=Math.floor(cr()*UPG.length);if(brDeckCount(d,i)<BR_DECK_MAX)d.push(i);}return d;}
+function onBrDeck(d){if(!d||!Array.isArray(d.d))return;const deck=d.d.filter(i=>Number.isInteger(i)&&i>=0&&i<UPG.length).slice(0,10);BR.decks[d.s]=deck;
+  if(TEAM&&TEAM.br&&players[d.s]&&!players[d.s].brCardsOn&&d.s!==TEAM.me)brApplyDeck(players[d.s],deck);}
+
 let brToastT=null;function brToast(t){const el=$('#brToast');el.textContent=t;el.classList.add('on');clearTimeout(brToastT);brToastT=setTimeout(()=>el.classList.remove('on'),2600);}
 function brFeed(k,v){const f=$('#brFeed'),row=document.createElement('div');const nm=p=>{const s=document.createElement('b');s.textContent=cName(p);if(p&&p.idx===TEAM.me)s.className='me';return s;};
   if(k){row.append(nm(k),document.createTextNode(' 🗡️ '),nm(v));}else{row.append(nm(v),document.createTextNode(v&&v.brZoneKO?' 🌀 자기장에 탈락':' 💀 탈락'));}
@@ -5884,9 +5915,10 @@ let BRQ=null;
 function openBr(){if(!ACCT)return needAcct(openBr);BRQ=null;$('#brPanel').hidden=false;brPanelRender();}
 function closeBr(){if(BRQ&&!BRQ.started&&NET.sock&&NET.sock.connected)NET.sock.emit('brCancel');BRQ=null;$('#brPanel').hidden=true;idleT=0;}
 function brPanelRender(){const b=$('#bpBody'),h=HEROES[focus];b.innerHTML='';
-  b.appendChild(gEl(`<p class="gnote">넓은 섬에 <b>${BR.N}명</b>이 떨어져요! 사람은 섬 가운데쪽에서 시작해요. 시작할 때 🎁 <b>능력 카드 10장</b>을 랜덤으로 받아요! 나무·바위·집은 못 지나가요. 🌀 파란 자기장 밖에 있으면 체력이 깎여요. 하얀 원이 다음 안전 구역! <b>마지막까지 살아남으면 1등</b>. 15초 동안 사람을 모으고, 빈자리는 AI가 채워요. 1등 💎30 · 3등 안 💎10 · 10등 안 💎5 · 킬마다 💎1</p>`));
+  b.appendChild(gEl(`<p class="gnote">넓은 섬에 <b>${BR.N}명</b>이 떨어져요! 사람은 섬 가운데쪽에서 시작해요. 시작할 때 🎁 <b>능력 카드 10장</b>을 받아요 (아래에서 직접 골라요)! 나무·바위·집은 못 지나가요. 🌀 파란 자기장 밖에 있으면 체력이 깎여요. 하얀 원이 다음 안전 구역! <b>마지막까지 살아남으면 1등</b>. 15초 동안 사람을 모으고, 빈자리는 AI가 채워요. 1등 💎30 · 3등 안 💎10 · 10등 안 💎5 · 킬마다 💎1</p>`));
   const hr=gEl('<div class="gin" style="align-items:center"><span style="font-weight:700;color:#ffd36a;white-space:nowrap">내 영웅</span></div>');
   if(!BRQ){hr.appendChild(gBtn('◀','alt',()=>{netHeroStep(-1);brPanelRender();}));}hr.appendChild(gEl(`<b style="flex:1;text-align:center;font-size:17px">${gEsc(h.name)}</b>`));if(!BRQ)hr.appendChild(gBtn('▶','alt',()=>{netHeroStep(1);brPanelRender();}));b.appendChild(hr);
+  brDeckUi(b);
   if(BRQ){b.appendChild(gEl(`<div class="mcount disp" id="bpCount" style="text-align:center;margin-top:10px">모으는 중…</div>`));b.appendChild(gEl('<div class="mbar"><i id="bpBar"></i></div>'));b.appendChild(gBtn('취소','alt gbig',()=>{closeBr();openBr();}));}
   else{b.appendChild(gBtn('🔍 매칭 시작 (최대 15초)','gbig',brQueue));b.appendChild(gBtn(`🤖 AI ${BR.N-1}명이랑 바로 하기`,'alt gbig',brSolo));}
   b.appendChild(gEl('<p id="bpMsg" class="nsub" style="text-align:center;min-height:1.4em"></p>'));}
@@ -5897,9 +5929,9 @@ async function brQueue(){const my=BRQ={started:false,until:performance.now()+150
   catch(e){if(BRQ===my){BRQ=null;brPanelRender();$('#bpMsg').textContent='서버에 연결하지 못했어요. AI랑 바로 할 수 있어요.';}}}
 setInterval(()=>{if(!BRQ||BRQ.started||$('#brPanel').hidden)return;const r=Math.max(0,BRQ.until-performance.now()),el=$('#bpCount'),bar=$('#bpBar');if(el)el.textContent=`${BRQ.n}명 모임 · ${Math.ceil(r/1000)}초`;if(bar)bar.style.width=(100-r/150)+'%';},100);
 function brHeroes(fixed){const pool=ALLH.filter(h=>!h.story).map(h=>h.id).sort(()=>Math.random()-.5);const out=[];for(let i=0;i<BR.N;i++)out.push(fixed[i]||pool[i%pool.length]);return out;}
-function brSolo(){closeBr();$('#menu').hidden=true;TEAM_NAMES={};if(NET.on)netLeave();NET.on=false;NET.team=false;const me=Math.floor(Math.random()*BR.N);const fx={};fx[me]=HEROES[focus].id;
+function brSolo(){BR.decks={};BR.myDeck=brDeckFill(brDeckLoad());closeBr();$('#menu').hidden=true;TEAM_NAMES={};if(NET.on)netLeave();NET.on=false;NET.team=false;const me=Math.floor(Math.random()*BR.N);const fx={};fx[me]=HEROES[focus].id;
   teamBegin(me,[me],{n:BR.N,ffa:true,br:true,heroes:brHeroes(fx)});}
-function onBrStart(d){if(!BRQ||BRQ.started)return;BRQ.started=true;$('#brPanel').hidden=true;$('#menu').hidden=true;const slot=d.slots[NET.sock.id];if(slot==null)return;
+function onBrStart(d){if(!BRQ||BRQ.started)return;BRQ.started=true;BR.decks={};BR.myDeck=brDeckFill(brDeckLoad());$('#brPanel').hidden=true;$('#menu').hidden=true;const slot=d.slots[NET.sock.id];if(slot==null)return;
   NET.on=true;NET.team=true;NET.host=d.host===NET.sock.id;NET.me=slot;NET.gps={};NET.snap=null;NET.lastIn=-1;NET.sendT=0;NET.code=d.code;
   TEAM_NAMES={};const fx={};for(const sid in d.slots){TEAM_NAMES[d.slots[sid]]=cleanName(d.names[sid]);if(d.heroes&&d.heroes[sid])fx[d.slots[sid]]=d.heroes[sid];}
   teamBegin(slot,Object.values(d.slots),{n:BR.N,ffa:true,br:true,heroes:brHeroes(fx)});TEAM.sids=d.slots;TEAM.hostSid=d.host;

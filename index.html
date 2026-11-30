@@ -520,6 +520,7 @@ body.touch .lmodes .l2p{display:none}
 .hpc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;border:2px solid #2d3750;background:#151b28;color:#fff;cursor:pointer;font-family:"Noto Sans KR",sans-serif}
 .hpc:hover{border-color:var(--hc)}.hpc.on{border-color:#ffd36a;box-shadow:0 0 12px #ffd36a88}.hpc b{font-size:13.5px}.hpc small{font-size:10.5px;color:#8a93a6;text-align:center}
 @media(max-width:600px){.hpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.hpc{padding:8px 2px}.hpc b{font-size:12px}.hpc i{width:28px;height:28px}}
+#gfxLost{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#0a0f1a;color:#fff;text-align:center;font-family:'Noto Sans KR',sans-serif}#gfxLost[hidden]{display:none}#gfxLost b{font-size:22px;color:#ffd36a}#gfxLost p{color:#cfd6e4;line-height:1.6;margin:0}#gfxLost .btn{width:auto;padding:0 28px}
 </style>
 </head>
 <body>
@@ -574,7 +575,7 @@ body.touch .lmodes .l2p{display:none}
   <div class="mb">
     <div class="card info" id="info"></div>
     <div class="pick"><div class="chips" id="chips"></div>
-      <p class="note solo-only"><kbd>←</kbd><kbd>→</kbd> 또는 <kbd>A</kbd><kbd>D</kbd>로 둘러보고 <kbd>J</kbd>·<kbd>Enter</kbd>로 출전 · 클릭해도 돼요 · 가만히 두면 자동으로 돌아가요</p>
+      <p class="note solo-only"><kbd>←</kbd><kbd>→</kbd> 또는 <kbd>A</kbd><kbd>D</kbd>로 둘러보고 <kbd>J</kbd>·<kbd>Enter</kbd>로 출전 · 클릭해도 돼요</p>
       <p class="note co-only"><b id="selState"></b><br>1P는 <kbd>A</kbd><kbd>D</kbd>로 고르고 <kbd>J</kbd>로 확정 · 2P는 <kbd>←</kbd><kbd>→</kbd>로 고르고 <kbd>1</kbd>로 확정 · 클릭도 됩니다</p>
     </div>
   </div>
@@ -590,7 +591,7 @@ body.touch .lmodes .l2p{display:none}
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v23.1 · 🗺️ 미니맵 개선 · 11월 30일</div>
+<div id="verTag">v23.3 · 📱 폰 그래픽 가볍게 · 11월 30일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -669,6 +670,7 @@ body.touch .lmodes .l2p{display:none}
 <div id="gres" class="center" hidden><div class="box"><h2 class="disp" id="grT"></h2><p id="grMsg" style="margin:0 0 10px;color:#cfc7b4;text-align:center;line-height:1.6"></p><button class="btn" id="grAgain">다시 도전 ↻</button><button class="btn alt" id="grBack">길드로</button></div></div>
 <div id="roul" hidden><div class="rbox"><h3>🎰 필드 룰렛</h3><div class="rwin"><div id="rReel"></div><i class="rmark"></i></div><div id="rRes"></div></div></div>
 <div id="cmt" aria-live="polite"></div>
+<div id="gfxLost" hidden><b>😵 그래픽 메모리가 꽉 찼어요</b><p>폰이 3D 화면을 더 그리지 못해서 멈췄어요. 다이아·스토리 기록은 저장돼 있어요!<br>다시 불러오면 더 가벼운 그래픽으로 켜져요.</p><button class="btn" onclick="location.reload()">🔄 다시 불러오기</button></div>
 <div id="brHud" hidden><div id="brOut"></div><div id="brOutT" hidden>🌀 자기장 밖! 체력이 깎이고 🚫 회복이 안 돼요</div><canvas id="brMap" width="240" height="240"></canvas><div id="brStat"><span id="brAlive"></span><span id="brKills"></span><span id="brZoneT"></span></div><div id="brFeed"></div><div id="brToast"></div><div id="brCards" hidden></div></div>
 <div id="brDead" hidden><h3 id="brDeadT"></h3><p id="brDeadM"></p><button class="btn" id="brSpec">👀 다른 사람 관전하기</button><button class="btn alt" id="brLeave">🚪 나가기</button></div>
 <div id="brPanel" class="center" hidden><div class="box netbox shopbox gbox"><div class="shophead"><h2 class="disp">🪂 배틀로얄</h2></div><div id="bpBody" class="gbody"></div><div class="shopfoot"><button class="btn alt" id="bpClose">닫기</button></div></div></div>
@@ -724,16 +726,21 @@ const adiff=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 function clampA(v,m=1){const l=Math.hypot(v.x,v.z),r=ARENA-m;if(l>r){v.x*=r/l;v.z*=r/l;}}
 
 /* ---------- 렌더러 & 블룸 ---------- */
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+// 폰·태블릿은 그래픽 메모리가 작아서 가볍게 (그림자·블룸 끄고 해상도 낮춤)
+const LOWGFX=(()=>{try{return matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||localStorage.getItem('heroArenaLowGfx')==='1';}catch(e){return false;}})();
+const renderer=new THREE.WebGLRenderer({antialias:!LOWGFX,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,LOWGFX?1:1.5));
+renderer.shadowMap.enabled=!LOWGFX;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+// 그래픽이 멈추면(하얀 화면) 안내하고 다시 불러오기
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();try{localStorage.setItem('heroArenaLowGfx','1');}catch(_){}const d=document.getElementById('gfxLost');if(d)d.hidden=false;},false);
+renderer.domElement.addEventListener('webglcontextrestored',()=>{location.reload();},false);
 $('#game').appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0a0f1a);
 scene.fog=new THREE.Fog(0x0a0f1a,32,70);
 const camera=new THREE.PerspectiveCamera(50,1,.1,200);
 let composer=null,bloom=null;
-try{if(THREE.EffectComposer&&THREE.UnrealBloomPass&&THREE.RenderPass){composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));
+try{if(!LOWGFX&&THREE.EffectComposer&&THREE.UnrealBloomPass&&THREE.RenderPass){composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));
   bloom=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.55,.38,.8);composer.addPass(bloom);}}catch(e){composer=null;}
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   if(composer){composer.setPixelRatio&&composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}if(pMat)pMat.uniforms.scale.value=innerHeight*renderer.getPixelRatio()*1.07;}
@@ -2390,7 +2397,7 @@ function makePlayer(id,idx){const h=ALLH.find(x=>x.id===id),m=buildHero(id);scen
     bind:TEAM?(idx===TEAM.me&&!TEAM.spec?LB:SB(idx)):NET.on?(idx===NET.me?LB:RB):BINDS[idx],team:TEAM?(TEAM.ffa?(TEAM.sq?TEAM.sq[idx]:idx):idx<TEAM.half?0:1):undefined,foot:makeFoot(h.glow),down:false,rev:0,dmg:0,kills:0,rage:0,mods:{dmg:1,cdr:1,jcd:1,pcd:1,spd:1,leech:0,crit:0,boom:0,regen:0,thorn:0,hx:false},upg:[],tag:TEAM?tTag(idx):(NET.on&&NET.names&&NET.names[idx]?NET.names[idx]:(idx+1)+'P')};
   if(coop){m.position.x=idx?2.5:-2.5;const t=document.createElement('div');t.className='ptag';t.style.background=TEAM?TCOL[pl.team]:PCOL[idx];t.textContent=pl.tag;labels.appendChild(t);pl.tagEl=t;}
   return pl;}
-function clearWorld(){try{eggClear();}catch(e){}CMT.gen++;if(BR.world||!ARENA_G.visible)brWorldClear();for(const pl of players)if(pl.mesh)pl.mesh.visible=true;fieldReset();$('#skA').style.visibility='';for(const pl of players)emoReset(pl);pvp=false;for(const e of enemies){scene.remove(e.mesh);dispose(e.mesh);if(e.bar)e.bar.remove();}for(const p of projs){scene.remove(p.mesh);dispose(p.mesh);}for(const p of eprojs){scene.remove(p.m);dispose(p.m);}
+function clearWorld(){try{eggClear();}catch(e){}CMT.gen++;$('#hud').classList.remove('brm');if(BR.world||!ARENA_G.visible)brWorldClear();for(const pl of players)if(pl.mesh)pl.mesh.visible=true;fieldReset();$('#skA').style.visibility='';for(const pl of players)emoReset(pl);pvp=false;for(const e of enemies){scene.remove(e.mesh);dispose(e.mesh);if(e.bar)e.bar.remove();}for(const p of projs){scene.remove(p.mesh);dispose(p.mesh);}for(const p of eprojs){scene.remove(p.m);dispose(p.m);}
   for(const f of fx)if(f.o){scene.remove(f.o);dispose(f.o,f.keepGeo);}nums.forEach(n=>n.el.remove());pLife.fill(0);sLife.fill(0);for(let i=0;i<CN;i++)if(cL[i]>0)cL[i]=1e-4;
   for(const t of turrets){scene.remove(t.g);dispose(t.g);}turrets=[];for(const e of ents)if(e.g){scene.remove(e.g);dispose(e.g,e.keepGeo);}ents=[];$('#sepia').style.opacity=0;
   for(const pl of players){scene.remove(pl.mesh);dispose(pl.mesh);scene.remove(pl.foot.g);dispose(pl.foot.g);if(pl.tagEl)pl.tagEl.remove();if(pl.bubEl)pl.bubEl.remove();}
@@ -2631,7 +2638,7 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min((now-last)/100
   if(state!=='pause'){ambient(dt);updParticles(dt);updStreaks(dt);updChunks(dt);}
   fovKick=Math.max(0,fovKick-rdt*12);camera.fov=50-fovKick;camera.updateProjectionMatrix();
   hurtA=Math.max(0,hurtA-rdt*2.2);$('#hurt').style.opacity=hurtA;flashA=Math.max(0,flashA-rdt*2.5);$('#flash').style.opacity=flashA;
-  if((state==='lobby'||state==='story')&&!document.querySelector('.center:not([hidden])')){idleT+=rdt;if(idleT>4){autoT+=rdt;if(autoT>2.4){autoT=0;setFocus(focus+1,true);}}
+  if(state==='menu'||state==='lobby'||state==='story'){if(state!=='menu'&&!document.querySelector('.center:not([hidden])')){idleT+=rdt;if(idleT>4){autoT+=rdt;if(autoT>2.4){autoT=0;setFocus(focus+1,true);}}}
     carRot+=adiff(carRot,-focus*STEP)*Math.min(1,rdt*5);carousel.rotation.y=carRot;spot.material.color.setHex(HEROES[focus].glow);
     const chosen=isTwo()?csel.map(c=>c.i):[];
     showcase.forEach((m,i)=>{const front=i===focus,ty=front?.3+Math.abs(Math.sin(time*3))*.18:.3;m.position.y+=(ty-m.position.y)*.3;m.rotation.y=i*STEP+(front?Math.sin(time*1.3)*.7:0);

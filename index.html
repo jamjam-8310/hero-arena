@@ -474,10 +474,10 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 .mbtn.brb{border-color:#4aa0ff;background:linear-gradient(135deg,#1a3a5a,#0e131d)}
 #brHud{position:fixed;inset:0;pointer-events:none;z-index:19}
 #brHud[hidden]{display:none}
-#brMap{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 12px);width:150px;height:150px;border-radius:12px;border:2px solid #ffffff55;box-shadow:0 4px 12px #0008}
-#brStat{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 168px);width:150px;display:flex;flex-direction:column;gap:3px;font:800 13px "Noto Sans KR",sans-serif;color:#fff;text-shadow:0 1px 3px #000;text-align:right}
+#brMap{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 12px);width:240px;height:240px;border-radius:12px;border:2px solid #ffffff55;box-shadow:0 4px 12px #0008}
+#brStat{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 258px);width:240px;display:flex;flex-direction:column;gap:3px;font:800 13px "Noto Sans KR",sans-serif;color:#fff;text-shadow:0 1px 3px #000;text-align:right}
 #brZoneT{color:#8ac8ff}
-#brFeed{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 236px);display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+#brFeed{position:absolute;right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 326px);display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 #brFeed div{background:rgba(10,14,22,.75);border-radius:8px;padding:2px 8px;font:700 12px "Noto Sans KR",sans-serif;color:#ddd;white-space:nowrap}
 #brFeed b{color:#ffcf7a}#brFeed b.me{color:#6ae0ff}
 #brOut{position:absolute;inset:0;box-shadow:inset 0 0 120px 40px rgba(60,140,255,.55);opacity:0;transition:opacity .4s}
@@ -489,6 +489,8 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 #brDead .btn{margin:6px 0 0}
 #hud.brm #skA{bottom:16px}
 @media (max-width:600px){#brMap{width:110px;height:110px}#brStat{width:110px;top:calc(env(safe-area-inset-top) + 126px);font-size:11.5px}#brFeed{top:calc(env(safe-area-inset-top) + 186px)}#brFeed div{font-size:10.5px}}
+body.touch #hud.brm .mid{display:none}
+body.touch #brMap{width:110px;height:110px;right:calc(env(safe-area-inset-right) + 66px)}body.touch #brStat{width:150px;top:calc(env(safe-area-inset-top) + 126px);right:calc(env(safe-area-inset-right) + 66px);font-size:11.5px}body.touch #brFeed{top:calc(env(safe-area-inset-top) + 190px)}body.touch #brFeed div{font-size:10.5px}
 #brCards{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%) scale(.85);width:min(560px,92vw);background:rgba(14,19,30,.94);border:2px solid #ffd36a;border-radius:16px;padding:12px;opacity:0;transition:opacity .35s,transform .35s;text-align:center}
 #brCards.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#brCards[hidden]{display:none}
 #brCards h4{margin:0 0 8px;font:800 17px "Noto Sans KR",sans-serif;color:#ffd36a}
@@ -588,7 +590,7 @@ body.touch .lmodes .l2p{display:none}
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v23 · 🎲 배틀로얄 솔로·듀오·스쿼드 · 11월 30일</div>
+<div id="verTag">v23.1 · 🗺️ 미니맵 개선 · 11월 30일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -667,7 +669,7 @@ body.touch .lmodes .l2p{display:none}
 <div id="gres" class="center" hidden><div class="box"><h2 class="disp" id="grT"></h2><p id="grMsg" style="margin:0 0 10px;color:#cfc7b4;text-align:center;line-height:1.6"></p><button class="btn" id="grAgain">다시 도전 ↻</button><button class="btn alt" id="grBack">길드로</button></div></div>
 <div id="roul" hidden><div class="rbox"><h3>🎰 필드 룰렛</h3><div class="rwin"><div id="rReel"></div><i class="rmark"></i></div><div id="rRes"></div></div></div>
 <div id="cmt" aria-live="polite"></div>
-<div id="brHud" hidden><div id="brOut"></div><div id="brOutT" hidden>🌀 자기장 밖! 체력이 깎이고 🚫 회복이 안 돼요</div><canvas id="brMap" width="150" height="150"></canvas><div id="brStat"><span id="brAlive"></span><span id="brKills"></span><span id="brZoneT"></span></div><div id="brFeed"></div><div id="brToast"></div><div id="brCards" hidden></div></div>
+<div id="brHud" hidden><div id="brOut"></div><div id="brOutT" hidden>🌀 자기장 밖! 체력이 깎이고 🚫 회복이 안 돼요</div><canvas id="brMap" width="240" height="240"></canvas><div id="brStat"><span id="brAlive"></span><span id="brKills"></span><span id="brZoneT"></span></div><div id="brFeed"></div><div id="brToast"></div><div id="brCards" hidden></div></div>
 <div id="brDead" hidden><h3 id="brDeadT"></h3><p id="brDeadM"></p><button class="btn" id="brSpec">👀 다른 사람 관전하기</button><button class="btn alt" id="brLeave">🚪 나가기</button></div>
 <div id="brPanel" class="center" hidden><div class="box netbox shopbox gbox"><div class="shophead"><h2 class="disp">🪂 배틀로얄</h2></div><div id="bpBody" class="gbody"></div><div class="shopfoot"><button class="btn alt" id="bpClose">닫기</button></div></div></div>
 <div id="spec" class="center" hidden><div class="box netbox shopbox gbox"><div class="shophead"><h2 class="disp">📺 AI 5인 난투 구경</h2></div><div id="sBody" class="gbody"></div><div class="shopfoot"><button class="btn alt" id="spClose">닫기</button></div></div></div>
@@ -5960,8 +5962,9 @@ function brHud(force){const now=performance.now();if(!force&&now-(BR.hT||0)<200)
   g.fillStyle='#1c4a6a';g.fillRect(0,0,W,W);g.fillStyle='#3d5a2e';g.beginPath();g.arc(cx,cx,(BR.R+30)*s,0,TAU);g.fill();
   const nx=z.ph<0?z.list[0].to:z.next||z.list[z.ph].to;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(cx+nx[0]*s,cx+nx[1]*s,nx[2]*s,0,TAU);g.stroke();
   g.strokeStyle='#4aa0ff';g.lineWidth=2.5;g.beginPath();g.arc(cx+z.cx*s,cx+z.cz*s,z.r*s,0,TAU);g.stroke();
-  if(me&&TEAM.sq)for(const o of brMates(me)){g.fillStyle=o.down?'#ff6a6a':'#6ae0ff';g.beginPath();g.arc(cx+o.pos.x*s,cx+o.pos.z*s,3.2,0,TAU);g.fill();}
-  const tg=me&&me.down?BR.spec:me;if(tg){g.fillStyle=me.down?'#ff7ad9':'#ffd36a';g.beginPath();g.arc(cx+tg.pos.x*s,cx+tg.pos.z*s,4,0,TAU);g.fill();g.strokeStyle='#000';g.lineWidth=1;g.stroke();
+  const dr=W/(cv.clientWidth||W);for(const o of players){if(o===me||(o.down&&!(me&&TEAM.sq&&o.team===me.team&&!o.brOut)))continue;const mate=me&&TEAM.sq&&o.team===me.team;
+    g.fillStyle=mate?(o.down?'#ff4a4a':'#3dffb0'):'rgba(235,235,235,.85)';g.beginPath();g.arc(cx+o.pos.x*s,cx+o.pos.z*s,(mate?3:1.6)*dr,0,TAU);g.fill();if(mate){g.strokeStyle='#003a2a';g.lineWidth=1;g.stroke();}}
+  const tg=me&&me.down?BR.spec:me;if(tg){g.fillStyle=me.down?'#ff7ad9':'#ffd36a';g.beginPath();g.arc(cx+tg.pos.x*s,cx+tg.pos.z*s,4.2*dr,0,TAU);g.fill();g.strokeStyle='#000';g.lineWidth=1;g.stroke();
     g.strokeStyle='#ffd36a';g.beginPath();g.moveTo(cx+tg.pos.x*s,cx+tg.pos.z*s);g.lineTo(cx+(tg.pos.x+Math.sin(tg.face)*14)*s,cx+(tg.pos.z+Math.cos(tg.face)*14)*s);g.stroke();}}
 function brKO(tg,remote){if(!TEAM||!TEAM.br)return;const al=players.filter(p=>!p.down).length;const k=!remote&&P&&P!==tg&&!tg.brZoneKO?P:null;brFeed(k,tg);
   if(TEAM.sq){tg.brDownT=0;tg.brRev=0;const mates=brMates(tg).filter(o=>!o.down);

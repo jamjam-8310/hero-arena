@@ -481,6 +481,7 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 #brFeed div{background:rgba(10,14,22,.75);border-radius:8px;padding:2px 8px;font:700 12px "Noto Sans KR",sans-serif;color:#ddd;white-space:nowrap}
 #brFeed b{color:#ffcf7a}#brFeed b.me{color:#6ae0ff}
 #brOut{position:absolute;inset:0;box-shadow:inset 0 0 120px 40px rgba(60,140,255,.55);opacity:0;transition:opacity .4s}
+#brOutT{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 200px);transform:translateX(-50%);background:rgba(20,50,110,.9);border:1px solid #6ab4ff;border-radius:12px;padding:6px 14px;font:800 14px "Noto Sans KR",sans-serif;color:#fff;white-space:nowrap}#brOutT[hidden]{display:none}
 #brToast{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:rgba(14,19,30,.92);border:1px solid #ffc04a;border-radius:12px;padding:7px 14px;font:800 14px "Noto Sans KR",sans-serif;color:#fff;opacity:0;transition:opacity .25s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 #brToast.on{opacity:1}
 #brDead{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(360px,90vw);text-align:center;background:rgba(14,19,30,.95);border:1px solid #ff6a5a;border-radius:16px;padding:16px}
@@ -499,6 +500,15 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 .dcard.on{border-color:#ffd36a;background:#1f2536}.dcard b{font:800 14px "Noto Sans KR",sans-serif;color:#fff}.dcard small{font-size:11px;color:#a9b1c2;min-height:2.6em}
 .dctl{display:flex;align-items:center;justify-content:space-between;margin-top:3px}.dctl button{width:34px;height:30px;border-radius:8px;border:1px solid #3d4860;background:#0e131d;color:#fff;font-size:17px;cursor:pointer;padding:0}
 .dctl button:disabled{opacity:.3;cursor:default}.dctl em{font-style:normal;font:800 18px monospace;color:#ffd36a}
+.lmodes{max-width:1400px;width:100%;margin:14px auto 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lmodes>b{font-size:20px;color:#ffd36a;white-space:nowrap}
+.lmodes>div{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.lmodes button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:1px solid #4da3ff66;background:linear-gradient(160deg,#1a2438,#0f1420);color:#e8eefc;cursor:pointer;font:700 13px "Noto Sans KR",sans-serif;transition:transform .15s,border-color .15s}
+.lmodes button:hover,.lmodes button:focus-visible{transform:translateY(-2px);border-color:#ffd36a}
+.lmodes i{font-style:normal;font-size:24px;line-height:1.1}
+body.touch .lmodes .l2p{display:none}
+@media(max-width:1100px){.lmodes>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.lmodes{gap:6px;flex-direction:column;align-items:stretch}.lmodes>div{width:100%}.lmodes>b{font-size:17px}.lmodes>div{grid-template-columns:repeat(3,minmax(0,1fr))}.lmodes button{padding:8px 4px;font-size:11.5px}.lmodes i{font-size:20px}}
 </style>
 </head>
 <body>
@@ -531,6 +541,15 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
     <button class="ver v5b" data-v="5"><kbd>5</kbd><b class="disp">히어로 아레나 5</b><span>홈런 타자 · 태권도 · 복서 · 씨름 등 무술 고수 12명</span><small>모두 무술 영웅</small></button>
     <button class="ver vsb" id="storyCard"><kbd>6</kbd><em>NEW</em><b class="disp">스토리</b><span>📖 1부 검은 물결 · 2부 하얀 거짓말</span><small>각 250판 · 대사 89편</small></button>
   </div>
+  <div class="lmodes"><b class="disp">👥 여럿이 하기</b><div>
+    <button type="button" data-lm="duel"><i>🥊</i><span>1:1 랭크전</span></button>
+    <button type="button" data-lm="coop2" class="l2p"><i>🤝</i><span>함께 하기 · 2P</span></button>
+    <button type="button" data-lm="pvp2" class="l2p"><i>🎮</i><span>대전 · 2P</span></button>
+    <button type="button" data-lm="online"><i>🌐</i><span>온라인 협동</span></button>
+    <button type="button" data-lm="team"><i>🛡️</i><span>3:3 대전</span></button>
+    <button type="button" data-lm="br"><i>🪂</i><span>배틀로얄 50인</span></button>
+    <button type="button" data-lm="ffa"><i>⚔️</i><span>3인 난투</span></button>
+  </div></div>
   <p class="note">마우스를 올리면 영웅들이 미리 보여요 · 1~5를 누르거나 클릭해서 입장 · 6은 스토리</p>
 </section>
 <section id="menu" class="ovl" hidden>
@@ -560,7 +579,7 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v22.2 · 🃏 배틀로얄 카드 세팅 · 11월 29일</div>
+<div id="verTag">v22.4 · 👥 버전 화면에서 여럿이 하기 · 11월 30일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -639,7 +658,7 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 <div id="gres" class="center" hidden><div class="box"><h2 class="disp" id="grT"></h2><p id="grMsg" style="margin:0 0 10px;color:#cfc7b4;text-align:center;line-height:1.6"></p><button class="btn" id="grAgain">다시 도전 ↻</button><button class="btn alt" id="grBack">길드로</button></div></div>
 <div id="roul" hidden><div class="rbox"><h3>🎰 필드 룰렛</h3><div class="rwin"><div id="rReel"></div><i class="rmark"></i></div><div id="rRes"></div></div></div>
 <div id="cmt" aria-live="polite"></div>
-<div id="brHud" hidden><div id="brOut"></div><canvas id="brMap" width="150" height="150"></canvas><div id="brStat"><span id="brAlive"></span><span id="brKills"></span><span id="brZoneT"></span></div><div id="brFeed"></div><div id="brToast"></div><div id="brCards" hidden></div></div>
+<div id="brHud" hidden><div id="brOut"></div><div id="brOutT" hidden>🌀 자기장 밖! 체력이 깎이고 🚫 회복이 안 돼요</div><canvas id="brMap" width="150" height="150"></canvas><div id="brStat"><span id="brAlive"></span><span id="brKills"></span><span id="brZoneT"></span></div><div id="brFeed"></div><div id="brToast"></div><div id="brCards" hidden></div></div>
 <div id="brDead" hidden><h3 id="brDeadT"></h3><p id="brDeadM"></p><button class="btn" id="brSpec">👀 다른 사람 관전하기</button><button class="btn alt" id="brLeave">🚪 나가기</button></div>
 <div id="brPanel" class="center" hidden><div class="box netbox shopbox gbox"><div class="shophead"><h2 class="disp">🪂 배틀로얄</h2></div><div id="bpBody" class="gbody"></div><div class="shopfoot"><button class="btn alt" id="bpClose">닫기</button></div></div></div>
 <div id="spec" class="center" hidden><div class="box netbox shopbox gbox"><div class="shophead"><h2 class="disp">📺 AI 5인 난투 구경</h2></div><div id="sBody" class="gbody"></div><div class="shopfoot"><button class="btn alt" id="spClose">닫기</button></div></div></div>
@@ -2751,7 +2770,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1||(state==='play'
 for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 document.addEventListener('dblclick',e=>{if(state==='play'||inGameTouch(e.target))e.preventDefault();},{passive:false});
 $('#tpause').addEventListener('pointerup',e=>{e.preventDefault();setPause(true);});$('#tpause').onclick=()=>setPause(true);
-function netHeroStep(d){setFocus(focus+d);NET.myHero=HEROES[focus].id;$('#netHero').textContent=HEROES[focus].name;}
+function netHeroStep(d){const n=HEROES.length;if(focus+d>=n){setVersion(VER%5+1);setFocus(0);}else if(focus+d<0){setVersion((VER+3)%5+1);setFocus(HEROES.length-1);}else setFocus(focus+d);NET.myHero=HEROES[focus].id;$('#netHero').textContent=HEROES[focus].name;}
 $('#netPrev').onclick=()=>netHeroStep(-1);$('#netNext').onclick=()=>netHeroStep(1);
 
 /* ---------- 3:3 팀 대전 ---------- */
@@ -5777,7 +5796,7 @@ $('#specBtn').onclick=openSpec;$('#spClose').onclick=closeSpec;
 const BR={decks:{},myDeck:null,N:50,R:220,world:null,zone:null,crates:[],cIM:null,feedT:0,near:0,mm:null,fx:{},result:false};
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 // 자기장 단계: [기다림(초), 줄어드는 시간(초), 다음 반지름, 바깥 피해(초당)]
-const BR_PH=[[35,30,140,3],[30,25,85,5],[25,20,50,8],[20,18,26,12],[18,15,12,18],[15,15,4,26],[12,20,0,40]];
+const BR_PH=[[35,30,140,3,.012],[30,25,85,5,.022],[25,20,50,8,.035],[20,18,26,12,.05],[18,15,12,18,.075],[15,15,4,26,.11],[12,20,0,40,.16]];
 function brWorldBuild(seed){brWorldClear();const rng=mulberry(seed),R=BR.R,G=new THREE.Group();BR.world=G;scene.add(G);
   const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#3d5a2e';g.fillRect(0,0,256,256);
   for(let i=0;i<900;i++){g.fillStyle=`hsl(${85+Math.random()*30},${30+Math.random()*20}%,${22+Math.random()*14}%)`;g.fillRect(Math.random()*256,Math.random()*256,3,3);}
@@ -5799,8 +5818,8 @@ function brWorldBuild(seed){brWorldClear();const rng=mulberry(seed),R=BR.R,G=new
   BR.zw=zw;BR.nr=nr;
   // 자기장 순서도 모두 똑같이 (같은 씨앗)
   const z={cx:0,cz:0,r:R+10,ph:-1,t:6,shr:false,list:[]};let cx=0,cz=0,r=R+10;
-  for(const[w,s,nr2,dps]of BR_PH){const room=Math.max(0,r-nr2),a=rng()*TAU,d=Math.sqrt(rng())*room;const ncx=cx+Math.sin(a)*d,ncz=cz+Math.cos(a)*d;z.list.push({w,s,from:[cx,cz,r],to:[ncx,ncz,nr2],dps});cx=ncx;cz=ncz;r=nr2;}
-  BR.zone=z;z.next=z.list[0].to;z.dps=1;
+  for(const[w,s,nr2,dps,pct]of BR_PH){const room=Math.max(0,r-nr2),a=rng()*TAU,d=Math.sqrt(rng())*room;const ncx=cx+Math.sin(a)*d,ncz=cz+Math.cos(a)*d;z.list.push({w,s,from:[cx,cz,r],to:[ncx,ncz,nr2],dps,pct});cx=ncx;cz=ncz;r=nr2;}
+  BR.zone=z;z.next=z.list[0].to;z.dps=1;z.pct=.006;z.over=0;
   ARENA_G.visible=false;ARENA=BR.R+30;sun.castShadow=false;scene.fog.near=45;scene.fog.far=130;try{scene.background.setHex(0x223348);scene.fog.color.setHex(0x223348);}catch(e){}
   $('#brHud').hidden=false;BR.result=false;}
 function brWorldClear(){BR.grid=null;BR.col=[];try{$('#brCards').hidden=true;}catch(e){}if(BR.world){scene.remove(BR.world);BR.world.traverse(o=>{if(o.geometry)o.geometry.dispose();});BR.world=null;}
@@ -5826,19 +5845,22 @@ function brTick(dt){const z=BR.zone;if(!z)return;const auth=!NET.on||NET.host,me
   if(pvpS.phase==='fight'&&!BR.deckDone){BR.deckDone=true;for(const pl of players)if(!pl.brCardsOn)brApplyDeck(pl,BR.decks[pl.idx]||brSeedDeck(pl.idx));}
   // 자기장
   if(pvpS.phase==='fight'){z.t-=dt;const L=z.list[Math.max(0,z.ph)];
-    if(z.ph<0){if(z.t<=0){z.ph=0;z.shr=false;z.t=z.list[0].w;z.dps=z.list[0].dps;brToast('⚠️ 자기장이 곧 줄어들어요! 하얀 원 안으로 가세요');}}
+    if(z.ph<0){if(z.t<=0){z.ph=0;z.shr=false;z.t=z.list[0].w;z.dps=z.list[0].dps;z.pct=z.list[0].pct;brToast('⚠️ 자기장이 곧 줄어들어요! 하얀 원 안으로 가세요');}}
     else if(!z.shr){if(z.t<=0){z.shr=true;z.t=L.s;brToast('🌀 자기장이 줄어들고 있어요!');}}
     else{const k=1-Math.max(0,z.t)/L.s;z.cx=L.from[0]+(L.to[0]-L.from[0])*k;z.cz=L.from[1]+(L.to[1]-L.from[1])*k;z.r=L.from[2]+(L.to[2]-L.from[2])*k;
-      if(z.t<=0&&z.ph<z.list.length-1){z.ph++;z.shr=false;const N=z.list[z.ph];z.t=N.w;z.dps=N.dps;z.next=N.to;}}}
+      if(z.t<=0&&z.ph<z.list.length-1){z.ph++;z.shr=false;const N=z.list[z.ph];z.t=N.w;z.dps=N.dps;z.pct=N.pct;z.next=N.to;}
+      else if(z.t<=0&&z.ph===z.list.length-1){z.over+=dt;z.pct=L.pct*(1+z.over*.25);z.dps=L.dps*(1+z.over*.25);if(!z.sd){z.sd=1;brToast('☠️ 마지막 자기장! 피해가 계속 세져요!');}}}}
   BR.zw.position.x=z.cx;BR.zw.position.z=z.cz;BR.zw.scale.set(Math.max(.1,z.r),1,Math.max(.1,z.r));const nx=z.ph<0?z.list[0].to:z.next||z.list[z.ph].to;BR.nr.position.x=nx[0];BR.nr.position.z=nx[1];BR.nr.scale.setScalar(Math.max(.1,nx[2]));
-  if(me)$('#brOut').style.opacity=!me.down&&!brInZone(me.pos)&&pvpS.phase==='fight'?1:0;
+  if(me){const o=!me.down&&!brInZone(me.pos)&&pvpS.phase==='fight';$('#brOut').style.opacity=o?1:0;$('#brOutT').hidden=!o;}
   if(!auth){BR.t2=(BR.t2||0)-dt;if(BR.t2<=0){BR.t2=.5;for(const pl of players){const f=!!me&&pl!==me&&d2(pl.pos,me.pos)>42;pl.far=f;pl.mesh.visible=!f;if(pl.foot)pl.foot.g.visible=!f;}brHud();}return;}
   BR.t1=(BR.t1||0)-dt;if(BR.t1>0)return;BR.t1=.25;const st=.25;
   const hs=brHumans();const ref=hs.length?hs:(me?[me]:[]);
   for(const pl of players){if(pl.down)continue;
     const f=TEAM.ai[pl.idx]&&ref.every(h=>d2(h.pos,pl.pos)>42)&&!(me&&me.down&&BR.spec===pl);
     if(f!==pl.far){pl.far=f;pl.mesh.visible=!f;if(pl.foot)pl.foot.g.visible=!f;if(f)NB.forEach(n=>keys[pl.bind[n][0]]=false);}
-    if(pvpS.phase==='fight'&&!brInZone(pl.pos)){pl.hp-=z.dps*st;if(Math.random()<.3&&!pl.far)num(pl.pos,Math.round(z.dps*st),'pl');if(pl.hp<=0){pl.hp=0;pl.brZoneKO=true;setCur(null);teamKO(pl);setCur(players[TEAM.me]);}}
+    const out=pvpS.phase==='fight'&&!brInZone(pl.pos);
+    if(out){if(pl.brLastHp!=null&&pl.hp>pl.brLastHp)pl.hp=pl.brLastHp;const zd=(z.dps+pl.max*(z.pct||0))*st;pl.hp-=zd;pl.brLastHp=pl.hp;if(Math.random()<.3&&!pl.far)num(pl.pos,Math.round(zd),'pl');}else pl.brLastHp=null;
+    if(out){if(pl.hp<=0){pl.hp=0;pl.brZoneKO=true;setCur(null);teamKO(pl);setCur(players[TEAM.me]);}}
   }
   // 멀리 있는 AI끼리의 싸움 (보이지 않는 곳)
   BR.fT=(BR.fT||0)-st;if(BR.fT<=0&&pvpS.phase==='fight'){BR.fT=1.2;const fs=players.filter(p=>p.far&&!p.down);
@@ -5939,6 +5961,8 @@ function onBrStart(d){if(!BRQ||BRQ.started)return;BRQ.started=true;BR.decks={};B
 $('#brBtn').onclick=openBr;$('#bpClose').onclick=closeBr;$('#brSpec').onclick=brSpecNext;$('#brLeave').onclick=()=>{$('#brDead').hidden=true;if(NET.on)netLeave();toMenu();};
 
 function goLobby(){state='lobby';$('#menu').hidden=true;$('#lobby').hidden=false;}
+function lobbyMode(k){pickVersion(VER||1);({coop2:()=>setMode(2),pvp2:()=>setMode(4),online:openOnline,team:openMatch,duel:openDuel,ffa:openFfa,br:openBr})[k]();}
+document.querySelectorAll('[data-lm]').forEach(b=>b.addEventListener('click',()=>lobbyMode(b.dataset.lm)));
 function pickVersion(v){setVersion(v);state='menu';$('#lobby').hidden=true;$('#menu').hidden=false;csel.forEach(c=>c.ok=false);renderSel();idleT=0;}
 document.querySelectorAll('.ver[data-v]').forEach(b=>{b.addEventListener('mouseenter',()=>setVersion(+b.dataset.v));b.addEventListener('focus',()=>setVersion(+b.dataset.v));b.addEventListener('click',()=>pickVersion(+b.dataset.v));});
 $('#toLobby').onclick=goLobby;

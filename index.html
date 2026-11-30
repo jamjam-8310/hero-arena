@@ -591,7 +591,7 @@ body.touch .lmodes .l2p{display:none}
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v24.1 · 🤖 AI 먼저 공격 · 11월 30일</div>
+<div id="verTag">v24.2 · 👀 관전 화면 수정 · 11월 30일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -5887,9 +5887,9 @@ function brTick(dt){const z=BR.zone;if(!z)return;if(BR.mill)BR.mill.rotation.z+=
       else if(z.t<=0&&z.ph===z.list.length-1){z.over+=dt;z.pct=L.pct*(1+z.over*.25);z.dps=L.dps*(1+z.over*.25);if(!z.sd){z.sd=1;brToast('☠️ 마지막 자기장! 피해가 계속 세져요!');}}}}
   BR.zw.position.x=z.cx;BR.zw.position.z=z.cz;BR.zw.scale.set(Math.max(.1,z.r),1,Math.max(.1,z.r));const nx=z.ph<0?z.list[0].to:z.next||z.list[z.ph].to;BR.nr.position.x=nx[0];BR.nr.position.z=nx[1];BR.nr.scale.setScalar(Math.max(.1,nx[2]));
   if(me){const o=!me.down&&!brInZone(me.pos)&&pvpS.phase==='fight';$('#brOut').style.opacity=o?1:0;$('#brOutT').hidden=!o;}
-  if(!auth){BR.t2=(BR.t2||0)-dt;if(BR.t2<=0){BR.t2=.5;for(const pl of players){const f=!!me&&pl!==me&&d2(pl.pos,me.pos)>42;pl.far=f;pl.mesh.visible=!f;if(pl.foot)pl.foot.g.visible=!f;}brHud();}return;}
+  if(!auth){BR.t2=(BR.t2||0)-dt;if(BR.t2<=0){BR.t2=.5;const vw=me&&me.down&&BR.spec&&!BR.spec.down?BR.spec:me;for(const pl of players){const f=!!vw&&pl!==me&&pl!==vw&&d2(pl.pos,vw.pos)>42;pl.far=f;pl.mesh.visible=!f;if(pl.foot)pl.foot.g.visible=!f;}brHud();}return;}
   BR.t1=(BR.t1||0)-dt;if(BR.t1>0)return;BR.t1=.25;const st=.25;brSquadTick(st);
-  const hs=brHumans();const ref=hs.length?hs:(me?[me]:[]);
+  const hs=brHumans();const ref=hs.length?hs.slice():(me?[me]:[]);if(me&&me.down&&BR.spec&&!BR.spec.down){if(!hs.length)ref.length=0;ref.push(BR.spec);}
   for(const pl of players){if(pl.down)continue;
     const f=TEAM.ai[pl.idx]&&ref.every(h=>d2(h.pos,pl.pos)>42)&&!(me&&me.down&&BR.spec===pl);
     if(f!==pl.far){pl.far=f;pl.mesh.visible=!f;if(pl.foot)pl.foot.g.visible=!f;if(f)NB.forEach(n=>keys[pl.bind[n][0]]=false);}

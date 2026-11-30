@@ -559,7 +559,7 @@ body.touch .lmodes .l2p{display:none}
     <button type="button" data-lm="pvp2" class="l2p"><i>🎮</i><span>대전 · 2P</span></button>
     <button type="button" data-lm="online"><i>🌐</i><span>온라인 협동</span></button>
     <button type="button" data-lm="team"><i>🛡️</i><span>3:3 대전</span></button>
-    <button type="button" data-lm="br"><i>🪂</i><span>배틀로얄 50인</span></button>
+    <button type="button" data-lm="br"><i>🪂</i><span>배틀로얄 100인</span></button>
     <button type="button" data-lm="ffa"><i>⚔️</i><span>3인 난투</span></button>
   </div></div>
   <p class="note">마우스를 올리면 영웅들이 미리 보여요 · 1~5를 누르거나 클릭해서 입장 · 6은 스토리</p>
@@ -568,7 +568,7 @@ body.touch .lmodes .l2p{display:none}
   <div>
     <h1 class="disp">히어로 아레나</h1>
     <p class="sub">열두 영웅 중 하나를 골라 끝없이 몰려오는 괴물을 막아내세요. 다섯 번째 웨이브마다 보스가 나타납니다.</p>
-    <div class="mode"><button class="mbtn back" id="toLobby">← 버전 선택</button><button class="mbtn on" data-m="1">혼자 하기</button><button class="mbtn mp2" data-m="2">함께 하기 · 2P</button><button class="mbtn mp2" data-m="4">대전 · 2P</button><button class="mbtn" data-m="3">훈련장</button><button class="mbtn net mpx" id="netBtn" hidden>온라인 협동</button><button class="mbtn net team mpx" id="teamBtn" hidden>3:3 대전</button><button class="mbtn net duel mpx" id="duelBtn" hidden>🥊 1:1 랭크전</button><button class="mbtn net ffa mpx" id="ffaBtn" hidden>⚔️ 3인 난투</button><button class="mbtn spec" id="specBtn">📺 AI 난투 구경</button><button class="mbtn net brb mpx" id="brBtn" hidden>🪂 배틀로얄 50인</button><button class="mbtn net fr" id="frBtn">친구</button><button class="mbtn net rkb" id="rkBtn">🏆 랭킹</button></div>
+    <div class="mode"><button class="mbtn back" id="toLobby">← 버전 선택</button><button class="mbtn on" data-m="1">혼자 하기</button><button class="mbtn mp2" data-m="2">함께 하기 · 2P</button><button class="mbtn mp2" data-m="4">대전 · 2P</button><button class="mbtn" data-m="3">훈련장</button><button class="mbtn net mpx" id="netBtn" hidden>온라인 협동</button><button class="mbtn net team mpx" id="teamBtn" hidden>3:3 대전</button><button class="mbtn net duel mpx" id="duelBtn" hidden>🥊 1:1 랭크전</button><button class="mbtn net ffa mpx" id="ffaBtn" hidden>⚔️ 3인 난투</button><button class="mbtn spec" id="specBtn">📺 AI 난투 구경</button><button class="mbtn net brb mpx" id="brBtn" hidden>🪂 배틀로얄 100인</button><button class="mbtn net fr" id="frBtn">친구</button><button class="mbtn net rkb" id="rkBtn">🏆 랭킹</button></div>
     <div class="keys"><span class="who">1P</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동</span><span><kbd>J</kbd> 기본 공격</span><span><kbd>K</kbd><kbd>L</kbd> 스킬</span><span><kbd>P</kbd> 궁극기</span><span><kbd>Esc</kbd> 일시정지</span></div>
     <div class="keys co"><span class="who w2">2P</span><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 이동</span><span><kbd>1</kbd> 기본 공격</span><span><kbd>2</kbd><kbd>3</kbd> 스킬</span><span><kbd>4</kbd> 궁극기</span><span>숫자패드도 됩니다</span></div>
   </div>
@@ -591,7 +591,7 @@ body.touch .lmodes .l2p{display:none}
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v23.3 · 📱 폰 그래픽 가볍게 · 11월 30일</div>
+<div id="verTag">v24 · 🪂 배틀로얄 100인 · 🗺️ 랜드마크 · 11월 30일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -5821,10 +5821,10 @@ function specStart(){closeSpec();$('#menu').hidden=true;TEAM_NAMES={};if(NET.on)
 $('#specBtn').onclick=openSpec;$('#spClose').onclick=closeSpec;
 
 /* ── 🪂 배틀로얄 ── */
-const BR={decks:{},myDeck:null,N:50,R:220,world:null,zone:null,crates:[],cIM:null,feedT:0,near:0,mm:null,fx:{},result:false};
+const BR={decks:{},myDeck:null,N:100,R:280,world:null,zone:null,crates:[],cIM:null,feedT:0,near:0,mm:null,fx:{},result:false};
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 // 자기장 단계: [기다림(초), 줄어드는 시간(초), 다음 반지름, 바깥 피해(초당)]
-const BR_PH=[[35,30,140,3,.012],[30,25,85,5,.022],[25,20,50,8,.035],[20,18,26,12,.05],[18,15,12,18,.075],[15,15,4,26,.11],[12,20,0,40,.16]];
+const BR_PH=[[40,35,180,3,.012],[32,28,110,5,.022],[26,22,64,8,.035],[22,18,34,12,.05],[18,15,15,18,.075],[15,15,5,26,.11],[12,20,0,40,.16]];
 function brWorldBuild(seed){brWorldClear();const rng=mulberry(seed),R=BR.R,G=new THREE.Group();BR.world=G;scene.add(G);
   const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#3d5a2e';g.fillRect(0,0,256,256);
   for(let i=0;i<900;i++){g.fillStyle=`hsl(${85+Math.random()*30},${30+Math.random()*20}%,${22+Math.random()*14}%)`;g.fillRect(Math.random()*256,Math.random()*256,3,3);}
@@ -5834,12 +5834,13 @@ function brWorldBuild(seed){brWorldClear();const rng=mulberry(seed),R=BR.R,G=new
   const sand=new THREE.Mesh(new THREE.RingGeometry(R+30,R+48,96).rotateX(-PI/2),std(0xcdb27a,{roughness:1}));sand.position.y=.015;G.add(sand);
   const im=(geo,mat,n,place)=>{const m=new THREE.InstancedMesh(geo,mat,n),d=new THREE.Object3D();for(let i=0;i<n;i++){place(d,i);d.updateMatrix();m.setMatrixAt(i,d.matrix);}G.add(m);return m;};
   const pts=n=>{const a=[];for(let i=0;i<n;i++){const an=rng()*TAU,r=Math.sqrt(rng())*R*.97;a.push([Math.sin(an)*r,Math.cos(an)*r]);}return a;};
-  const tp=pts(260),sc=tp.map(()=>.8+rng()*.9);BR.col=[];BR.grid=new Map();
+  BR.col=[];BR.grid=new Map();brLandmarks(G,rng,R);const ptsF=(n,pad)=>{const a=[];let k=0;while(a.length<n&&k++<n*6){const an=rng()*TAU,r=Math.sqrt(rng())*R*.97,x=Math.sin(an)*r,z=Math.cos(an)*r;if(brMarkFree(x,z,pad))a.push([x,z]);}return a;};
+  const tp=ptsF(380,3),sc=tp.map(()=>.8+rng()*.9);
   im(new THREE.CylinderGeometry(.25,.35,2,6),std(0x5a3a22),tp.length,(d,i)=>{d.position.set(tp[i][0],sc[i],tp[i][1]);d.scale.setScalar(sc[i]);d.rotation.set(0,0,0);});
   im(new THREE.ConeGeometry(1.5,3.6,7),std(0x2f6a32,{roughness:.9}),tp.length,(d,i)=>{d.position.set(tp[i][0],sc[i]*3.2,tp[i][1]);d.scale.setScalar(sc[i]);});
-  const rp=pts(120),rs=rp.map(()=>.6+rng()*1.6);im(new THREE.DodecahedronGeometry(1,0),std(0x7a7a80,{roughness:1}),rp.length,(d,i)=>{d.position.set(rp[i][0],rs[i]*.35,rp[i][1]);d.scale.setScalar(rs[i]);d.rotation.set(rng()*3,rng()*3,0);});
+  const rp=ptsF(170,3),rs=rp.map(()=>.6+rng()*1.6);im(new THREE.DodecahedronGeometry(1,0),std(0x7a7a80,{roughness:1}),rp.length,(d,i)=>{d.position.set(rp[i][0],rs[i]*.35,rp[i][1]);d.scale.setScalar(rs[i]);d.rotation.set(rng()*3,rng()*3,0);});
   tp.forEach(([x,z],i)=>brAddCol(x,z,.45*sc[i]+.15));rp.forEach(([x,z],i)=>brAddCol(x,z,rs[i]*.85));
-  const hp=pts(26);hp.forEach(([x,z])=>{brAddCol(x,z,3.4);const h=new THREE.Group();h.add(mk(new THREE.BoxGeometry(5,3,5),std(0x9a7a5a),0,1.5,0),mk(new THREE.ConeGeometry(4.2,2.4,4),std(0xa04a3a),0,4.2,0));h.children[1].rotation.y=PI/4;h.position.set(x,0,z);h.rotation.y=rng()*TAU;G.add(h);});
+  const hp=ptsF(30,6);hp.forEach(([x,z])=>{brAddCol(x,z,3.4);const h=new THREE.Group();h.add(mk(new THREE.BoxGeometry(5,3,5),std(0x9a7a5a),0,1.5,0),mk(new THREE.ConeGeometry(4.2,2.4,4),std(0xa04a3a),0,4.2,0));h.children[1].rotation.y=PI/4;h.position.set(x,0,z);h.rotation.y=rng()*TAU;G.add(h);});
   BR.crates=[];
   const zw=new THREE.Mesh(new THREE.CylinderGeometry(1,1,40,96,1,true),new THREE.MeshBasicMaterial({color:0x3a8aff,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));zw.position.y=20;G.add(zw);
   const nr=new THREE.Mesh(new THREE.RingGeometry(.985,1,128).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6,depthWrite:false}));nr.position.y=.06;G.add(nr);
@@ -5850,7 +5851,7 @@ function brWorldBuild(seed){brWorldClear();const rng=mulberry(seed),R=BR.R,G=new
   BR.zone=z;z.next=z.list[0].to;z.dps=1;z.pct=.006;z.over=0;
   ARENA_G.visible=false;ARENA=BR.R+30;sun.castShadow=false;scene.fog.near=45;scene.fog.far=130;try{scene.background.setHex(0x223348);scene.fog.color.setHex(0x223348);}catch(e){}
   $('#brHud').hidden=false;BR.result=false;}
-function brWorldClear(){BR.grid=null;BR.col=[];try{$('#brCards').hidden=true;}catch(e){}if(BR.world){scene.remove(BR.world);BR.world.traverse(o=>{if(o.geometry)o.geometry.dispose();});BR.world=null;}
+function brWorldClear(){BR.grid=null;BR.col=[];BR.marks=null;BR.mill=null;BR.beacon=null;try{$('#brCards').hidden=true;}catch(e){}if(BR.world){scene.remove(BR.world);BR.world.traverse(o=>{if(o.geometry)o.geometry.dispose();});BR.world=null;}
   ARENA_G.visible=true;ARENA=22;sun.castShadow=true;scene.fog.near=32;scene.fog.far=70;BR.zone=null;$('#brHud').hidden=true;$('#brDead').hidden=true;$('#brOut').style.opacity=0;$('#brFeed').innerHTML='';}
 function brAddCol(x,z,r){const c={x,z,r};BR.col.push(c);for(let gx=Math.floor((x-r-1)/10);gx<=Math.floor((x+r+1)/10);gx++)for(let gz=Math.floor((z-r-1)/10);gz<=Math.floor((z+r+1)/10);gz++){const k=gx+','+gz;if(!BR.grid.has(k))BR.grid.set(k,[]);BR.grid.get(k).push(c);}}
 function brCollide(p,rad=.55){if(!BR.grid)return false;const l=BR.grid.get(Math.floor(p.x/10)+','+Math.floor(p.z/10));if(!l)return false;let hit=false;
@@ -5860,7 +5861,7 @@ function brSpawnPos(rng,n){const out=[];for(let i=0;i<n;i++){let best=null;for(l
 function brInit(){const rng=mulberry(TEAM.seed);if(TEAM.round===1||!BR.world)brWorldBuild(TEAM.seed);
   const tids=[...new Set(players.map(p=>p.team))],tsp=brSpawnPos(mulberry(TEAM.seed+7),tids.length),hr=mulberry(TEAM.seed+13);let hi=0;
   const hteams=tids.filter(t=>players.some(p=>p.team===t&&TEAM.human[p.idx])),sp=[];
-  tids.forEach((t,ti)=>{let c=tsp[ti];if(hteams.includes(t)){const a=hi/Math.max(1,hteams.length)*TAU+hr()*.6,r=14+hr()*26;c=[Math.sin(a)*r,Math.cos(a)*r];hi++;}else if(Math.hypot(c[0],c[1])<45){const a=Math.atan2(c[0],c[1]);c=[Math.sin(a)*(45+hr()*30),Math.cos(a)*(45+hr()*30)];}
+  tids.forEach((t,ti)=>{let c=tsp[ti];if(hteams.includes(t)){const a=hi/Math.max(1,hteams.length)*TAU+hr()*.6,r=20+hr()*28;c=[Math.sin(a)*r,Math.cos(a)*r];hi++;}else if(Math.hypot(c[0],c[1])<55){const a=Math.atan2(c[0],c[1]);c=[Math.sin(a)*(55+hr()*30),Math.cos(a)*(55+hr()*30)];}
     const mem=players.filter(p=>p.team===t);mem.forEach((p,mi)=>{const a=mi/mem.length*TAU;sp[p.idx]=mem.length>1?[c[0]+Math.sin(a)*2.4,c[1]+Math.cos(a)*2.4]:c;});});
   players.forEach((pl,i)=>{pl.brOut=false;pl.brDownT=0;pl.brRev=0;
     pl.pos.set(sp[i][0],0,sp[i][1]);for(let k=0;k<4;k++)brCollide(pl.pos,.8);pl.face=rng()*TAU;pl.mesh.rotation.y=pl.face;pl.brGoal=null;pl.far=false;pl.brPow=10;pl.brCardsOn=false;
@@ -5874,7 +5875,7 @@ function brInit(){const rng=mulberry(TEAM.seed);if(TEAM.round===1||!BR.world)brW
   setTimeout(()=>{if(TEAM&&TEAM.br)banner(`🪂 배틀로얄 ${brMode().e} ${brMode().n} · ${players.length}명 · ${TEAM.sq?'최후의 팀':'최후의 1인'}이 되세요!`);},TEAM.round===1?ROUL_T*1000:0);$('.score small').textContent='생존';brHud(true);}
 function brHumans(){return players.filter(p=>TEAM.human[p.idx]&&!p.down);}
 function brInZone(p){const z=BR.zone;return Math.hypot(p.x-z.cx,p.z-z.cz)<=z.r;}
-function brTick(dt){const z=BR.zone;if(!z)return;const auth=!NET.on||NET.host,me=players[TEAM.me];
+function brTick(dt){const z=BR.zone;if(!z)return;if(BR.mill)BR.mill.rotation.z+=dt*.8;if(BR.beacon){const k=1+Math.sin(time*2.4)*.15;BR.beacon.scale.set(9*k,9*k,1);}const auth=!NET.on||NET.host,me=players[TEAM.me];
   if(pvpS.phase==='fight'&&!BR.deckDone){BR.deckDone=true;for(const pl of players)if(!pl.brCardsOn)brApplyDeck(pl,BR.decks[pl.idx]||brSeedDeck(pl.idx));}
   // 자기장
   if(pvpS.phase==='fight'){z.t-=dt;const L=z.list[Math.max(0,z.ph)];
@@ -5897,9 +5898,9 @@ function brTick(dt){const z=BR.zone;if(!z)return;const auth=!NET.on||NET.host,me
   }
   // 멀리 있는 AI끼리의 싸움 (보이지 않는 곳)
   BR.fT=(BR.fT||0)-st;if(BR.fT<=0&&pvpS.phase==='fight'){BR.fT=1.2;const fs=players.filter(p=>p.far&&!p.down);
-    for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++){const a=fs[i],b=fs[j];if(a.down||b.down||d2(a.pos,b.pos)>10)continue;
+    for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++){const a=fs[i],b=fs[j];if(a.down||b.down||a.team===b.team||d2(a.pos,b.pos)>10)continue;
       const da=rnd(14,34)*(1+a.brPow*.12),db=rnd(14,34)*(1+b.brPow*.12);b.hp-=da;a.hp-=db;
-      if(a.team===b.team)continue;for(const[k,v]of[[a,b],[b,a]])if(v.hp<=0&&!v.down){v.hp=0;setCur(k);teamKO(v);setCur(players[TEAM.me]);}}}
+      for(const[k,v]of[[a,b],[b,a]])if(v.hp<=0&&!v.down){v.hp=0;setCur(k);teamKO(v);setCur(players[TEAM.me]);}}}
   brHud();}
 function brFar(pl,dt){if(pl.down)return;const z=BR.zone;if(!z)return;
   if((pl.brSqT=(pl.brSqT||0)-dt)<0){pl.brSqT=1;brSquadGoal(pl);}
@@ -5958,6 +5959,50 @@ function brSquadGoal(pl){if(!TEAM.sq)return false;const mates=brMates(pl);
   const dn=mates.filter(o=>o.down&&!o.brOut).sort((a,b)=>d2(a.pos,pl.pos)-d2(b.pos,pl.pos))[0];if(dn&&d2(dn.pos,pl.pos)<30){pl.brGoal=V(dn.pos.x,0,dn.pos.z);pl.brGoalT=2;return true;}
   const lead=[pl,...mates].filter(o=>!o.down).sort((a,b)=>a.idx-b.idx)[0];if(lead&&lead!==pl&&d2(lead.pos,pl.pos)>7){const a=rnd(0,TAU);pl.brGoal=V(lead.pos.x+Math.sin(a)*3,0,lead.pos.z+Math.cos(a)*3);pl.brGoalT=1.5;return true;}return false;}
 
+/* 🗺️ 배틀로얄 랜드마크 (모두 히트박스 있음) */
+function brLandmarks(G,rng,R){const M=[];BR.marks=M;const st=std(0x8a8478,{roughness:.95}),dk=std(0x5a5248,{roughness:1}),wd=std(0x7a5232),rf=std(0xa04a3a),gl=0xffd36a;
+  const free=(x,z,r)=>Math.hypot(x,z)<R*.9&&M.every(m=>Math.hypot(m.x-x,m.z-z)>m.r+r+12);
+  const spot=(r,minD,maxD)=>{for(let k=0;k<200;k++){const a=rng()*TAU,d=minD+rng()*(maxD-minD),x=Math.sin(a)*d,z=Math.cos(a)*d;if(free(x,z,r))return[x,z];}return null;};
+  // 1) 중앙 타워
+  {const g=new THREE.Group();g.add(mk(new THREE.CylinderGeometry(7,8,3,16),dk,0,1.5,0),mk(new THREE.CylinderGeometry(5,6,26,14),st,0,16,0),mk(new THREE.CylinderGeometry(6.5,5,2.4,14),dk,0,30,0));
+    for(let i=0;i<8;i++){const a=i/8*TAU;g.add(mk(new THREE.BoxGeometry(1.4,1.6,1.4),dk,Math.sin(a)*5.8,32,Math.cos(a)*5.8));}
+    for(let i=0;i<5;i++){const w=mk(new THREE.BoxGeometry(1,1.8,.3),std(0x1a1410),Math.sin(i*1.3)*5.05,6+i*4.5,Math.cos(i*1.3)*5.05);w.rotation.y=i*1.3;g.add(w);}
+    const b=sprite(gl);b.scale.set(9,9,1);b.position.y=35;g.add(b);G.add(g);BR.beacon=b;brAddCol(0,0,7.6);M.push({x:0,z:0,r:8,n:'중앙 타워',t:'tower'});}
+  // 2) 호수 (못 지나가요)
+  {const p=spot(20,70,R*.75);if(p){const[x,z]=p;const w=new THREE.Mesh(new THREE.CircleGeometry(19,40).rotateX(-PI/2),new THREE.MeshStandardMaterial({color:0x2a7ab0,roughness:.2,metalness:.3,transparent:true,opacity:.92}));w.position.set(x,.06,z);G.add(w);
+    const sh=new THREE.Mesh(new THREE.RingGeometry(19,21.5,40).rotateX(-PI/2),std(0xcdb27a,{roughness:1}));sh.position.set(x,.04,z);G.add(sh);
+    for(let i=0;i<9;i++){const a=i/9*TAU+rng(),d=rng()*14;brAddCol(x+Math.sin(a)*d*.5,z+Math.cos(a)*d*.5,0);}brAddCol(x,z,18.6);M.push({x,z,r:19,n:'호수',t:'lake'});}}
+  // 3) 바위산
+  {const p=spot(16,80,R*.85);if(p){const[x,z]=p;const g=new THREE.Group();g.add(mk(new THREE.ConeGeometry(16,22,9),std(0x6a6a70,{roughness:1}),0,11,0),mk(new THREE.ConeGeometry(6,6,9),std(0xeef4ff,{roughness:.8}),0,20,0));
+    for(let i=0;i<6;i++){const a=i/6*TAU;const r=mk(new THREE.DodecahedronGeometry(3+rng()*2,0),std(0x7a7a80),Math.sin(a)*15,1.5,Math.cos(a)*15);r.rotation.set(rng()*3,rng()*3,0);g.add(r);}
+    g.position.set(x,0,z);G.add(g);brAddCol(x,z,15.5);M.push({x,z,r:16,n:'바위산',t:'mount'});}}
+  // 4) 성터 (네모 성벽 + 탑 4개, 문 2개)
+  {const p=spot(18,60,R*.8);if(p){const[x,z]=p,S=16,g=new THREE.Group();
+    for(const[sx,sz]of[[-1,-1],[1,-1],[1,1],[-1,1]]){g.add(mk(new THREE.CylinderGeometry(2.4,2.8,9,10),st,sx*S,4.5,sz*S),mk(new THREE.ConeGeometry(3,3.5,10),rf,sx*S,10.7,sz*S));brAddCol(x+sx*S,z+sz*S,2.9);}
+    for(const side of[0,1,2,3]){for(let k=-6;k<=6;k++){if((side===0||side===2)&&Math.abs(k)<=1)continue;const hz=side===0?-S:side===2?S:k*2.3,hx=side===1?S:side===3?-S:k*2.3;
+      g.add(mk(new THREE.BoxGeometry(2.4,5,2.4),k%2?st:dk,hx,2.5,hz));brAddCol(x+hx,z+hz,1.45);}}
+    g.add(mk(new THREE.BoxGeometry(6,.4,6),dk,0,.2,0));const fl=sprite(0xff6a3a);fl.scale.set(4,4,1);fl.position.y=1.5;g.add(fl);
+    g.position.set(x,0,z);G.add(g);M.push({x,z,r:S+3,n:'성터',t:'castle',wall:true});}}
+  // 5) 풍차 마을 (풍차 1 + 집 7)
+  {const p=spot(22,60,R*.85);if(p){const[x,z]=p,g=new THREE.Group();
+    g.add(mk(new THREE.CylinderGeometry(2.2,3.2,12,8),std(0xe8dcc4),0,6,0),mk(new THREE.ConeGeometry(3.2,3,8),rf,0,13.5,0));const hub=new THREE.Group();hub.position.set(0,11,3.3);
+    for(let i=0;i<4;i++){const bl=mk(new THREE.BoxGeometry(1.1,9,.2),wd,0,4.6,0);const arm=new THREE.Group();arm.rotation.z=i*PI/2;arm.add(bl);hub.add(arm);}g.add(hub);BR.mill=hub;brAddCol(x,z,3.4);
+    for(let i=0;i<7;i++){const a=i/7*TAU+.3,d=11+rng()*6,hx=Math.sin(a)*d,hz=Math.cos(a)*d;const h=new THREE.Group();h.add(mk(new THREE.BoxGeometry(5,3,5),std(0x9a7a5a),0,1.5,0),mk(new THREE.ConeGeometry(4.2,2.4,4),rf,0,4.2,0));h.children[1].rotation.y=PI/4;h.position.set(hx,0,hz);h.rotation.y=a;g.add(h);brAddCol(x+hx,z+hz,3.4);}
+    g.position.set(x,0,z);G.add(g);M.push({x,z,r:20,n:'풍차 마을',t:'village'});}}
+  // 6) 거대 나무
+  {const p=spot(10,60,R*.85);if(p){const[x,z]=p,g=new THREE.Group();g.add(mk(new THREE.CylinderGeometry(2.2,3.4,14,10),wd,0,7,0));
+    for(let i=0;i<5;i++){const s=mk(new THREE.SphereGeometry(6-i*.6,10,8),std(i%2?0x3a8a3a:0x2f7a32,{roughness:.9}),Math.sin(i*2)*3,15+i*2.2,Math.cos(i*2)*3);g.add(s);}
+    g.position.set(x,0,z);G.add(g);brAddCol(x,z,3.6);M.push({x,z,r:8,n:'거대 나무',t:'tree'});}}
+  // 7) 고대 돌무덤 (돌기둥 원)
+  {const p=spot(13,60,R*.85);if(p){const[x,z]=p,g=new THREE.Group();for(let i=0;i<10;i++){const a=i/10*TAU,px=Math.sin(a)*11,pz=Math.cos(a)*11;const c=mk(new THREE.BoxGeometry(1.8,6+rng()*2,1.4),std(0x9a9a92),px,3.4,pz);c.rotation.y=a;g.add(c);brAddCol(x+px,z+pz,1.3);}
+    const rn=sprite(0x8a6aff);rn.scale.set(6,6,1);rn.position.y=1;g.add(rn);g.position.set(x,0,z);G.add(g);M.push({x,z,r:13,n:'돌무덤',t:'stones'});}}
+  // 8) 감시탑 4개 (섬 가장자리 쪽)
+  for(let i=0;i<4;i++){const p=spot(4,R*.55,R*.9);if(!p)continue;const[x,z]=p,g=new THREE.Group();for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])g.add(mk(new THREE.CylinderGeometry(.25,.3,9,6),wd,a*1.6,4.5,b*1.6));
+    g.add(mk(new THREE.BoxGeometry(4.6,.4,4.6),wd,0,9,0),mk(new THREE.ConeGeometry(3.4,2,4),rf,0,10.8,0));g.children[g.children.length-1].rotation.y=PI/4;g.position.set(x,0,z);G.add(g);
+    for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])brAddCol(x+a*1.6,z+b*1.6,.5);M.push({x,z,r:4,n:'감시탑',t:'watch'});}
+  return M;}
+function brMarkFree(x,z,pad){return!BR.marks||BR.marks.every(m=>Math.hypot(m.x-x,m.z-z)>m.r+pad);}
+
 let brToastT=null;function brToast(t){const el=$('#brToast');el.textContent=t;el.classList.add('on');clearTimeout(brToastT);brToastT=setTimeout(()=>el.classList.remove('on'),2600);}
 function brFeed(k,v){const f=$('#brFeed'),row=document.createElement('div');const nm=p=>{const s=document.createElement('b');s.textContent=cName(p);if(p&&p.idx===TEAM.me)s.className='me';return s;};
   if(k){row.append(nm(k),document.createTextNode(' 🗡️ '),nm(v));}else{row.append(nm(v),document.createTextNode(v&&v.brZoneKO?' 🌀 자기장에 탈락':' 💀 탈락'));}
@@ -5967,6 +6012,9 @@ function brHud(force){const now=performance.now();if(!force&&now-(BR.hT||0)<200)
   $('#brZoneT').textContent=pvpS.phase==='count'?'착지 중…':pvpS.phase==='end'?'경기 끝!':z.ph<0?`자기장 시작까지 ${Math.ceil(z.t)}초`:z.shr?`🌀 줄어드는 중 · ${Math.ceil(z.t)}초`:`자기장 축소까지 ${Math.ceil(z.t)}초`;
   const cv=$('#brMap'),g=cv.getContext('2d'),W=cv.width,s=W/2/(BR.R+40),cx=W/2;g.clearRect(0,0,W,W);
   g.fillStyle='#1c4a6a';g.fillRect(0,0,W,W);g.fillStyle='#3d5a2e';g.beginPath();g.arc(cx,cx,(BR.R+30)*s,0,TAU);g.fill();
+  if(BR.marks){g.font=`700 ${Math.round(9*W/(cv.clientWidth||W))}px sans-serif`;g.textAlign='center';for(const m of BR.marks){const mx=cx+m.x*s,mz=cx+m.z*s;
+    g.fillStyle=m.t==='lake'?'#2a7ab0':m.t==='mount'?'#8a8a90':m.t==='tower'?'#d8c8a0':'rgba(120,90,60,.85)';g.beginPath();g.arc(mx,mz,Math.max(2,m.r*s),0,TAU);g.fill();
+    if(m.t!=='watch'&&W>=200){g.fillStyle='rgba(255,255,255,.8)';g.fillText(m.n,mx,mz-m.r*s-2);}}}
   const nx=z.ph<0?z.list[0].to:z.next||z.list[z.ph].to;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(cx+nx[0]*s,cx+nx[1]*s,nx[2]*s,0,TAU);g.stroke();
   g.strokeStyle='#4aa0ff';g.lineWidth=2.5;g.beginPath();g.arc(cx+z.cx*s,cx+z.cz*s,z.r*s,0,TAU);g.stroke();
   const dr=W/(cv.clientWidth||W);for(const o of players){if(o===me||(o.down&&!(me&&TEAM.sq&&o.team===me.team&&!o.brOut)))continue;const mate=me&&TEAM.sq&&o.team===me.team;
@@ -5996,7 +6044,7 @@ let BRQ=null;
 function openBr(){if(!ACCT)return needAcct(openBr);BRQ=null;$('#brPanel').hidden=false;brPanelRender();}
 function closeBr(){if(BRQ&&!BRQ.started&&NET.sock&&NET.sock.connected)NET.sock.emit('brCancel');BRQ=null;$('#brPanel').hidden=true;idleT=0;}
 function brPanelRender(){const b=$('#bpBody');b.innerHTML='';
-  b.appendChild(gEl(`<p class="gnote">넓은 섬에 <b>${BR.N}명</b>이 떨어져요! 🎲 시작할 때 <b>솔로 · 듀오 · 스쿼드</b> 중 하나가 랜덤으로 정해져요! 사람은 섬 가운데쪽에서 시작해요. 시작할 때 🎁 <b>능력 카드 10장</b>을 받아요 (아래에서 직접 골라요)! 나무·바위·집은 못 지나가요. 🌀 파란 자기장 밖에 있으면 체력이 깎여요. 하얀 원이 다음 안전 구역! <b>마지막까지 살아남으면 1등</b>. 15초 동안 사람을 모으고, 빈자리는 AI가 채워요. 1등 💎30 · 3등 안 💎10 · 10등 안 💎5 · 킬마다 💎1</p>`));
+  b.appendChild(gEl(`<p class="gnote">넓은 섬에 <b>${BR.N}명</b>이 떨어져요! 🗼 중앙 타워 · 🏰 성터 · 🌊 호수 · ⛰️ 바위산 · 🌾 풍차 마을 · 🌳 거대 나무 · 🗿 돌무덤이 있어요. 🎲 시작할 때 <b>솔로 · 듀오 · 스쿼드</b> 중 하나가 랜덤으로 정해져요! 사람은 섬 가운데쪽에서 시작해요. 시작할 때 🎁 <b>능력 카드 10장</b>을 받아요 (아래에서 직접 골라요)! 나무·바위·집은 못 지나가요. 🌀 파란 자기장 밖에 있으면 체력이 깎여요. 하얀 원이 다음 안전 구역! <b>마지막까지 살아남으면 1등</b>. 15초 동안 사람을 모으고, 빈자리는 AI가 채워요. 1등 💎30 · 3등 안 💎10 · 10등 안 💎5 · 킬마다 💎1</p>`));
   heroRow(b,'내 영웅',!!BRQ,brPanelRender);
   brDeckUi(b);
   if(BRQ){b.appendChild(gEl(`<div class="mcount disp" id="bpCount" style="text-align:center;margin-top:10px">모으는 중…</div>`));b.appendChild(gEl('<div class="mbar"><i id="bpBar"></i></div>'));b.appendChild(gBtn('취소','alt gbig',()=>{closeBr();openBr();}));}

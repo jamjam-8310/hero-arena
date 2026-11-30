@@ -591,7 +591,7 @@ body.touch .lmodes .l2p{display:none}
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v24 · 🪂 배틀로얄 100인 · 🗺️ 랜드마크 · 11월 30일</div>
+<div id="verTag">v24.1 · 🤖 AI 먼저 공격 · 11월 30일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -2475,7 +2475,7 @@ function trainKey(e){if(e.code==='KeyR'){for(const pl of players)for(const k in 
   if(e.code==='KeyY'){dpsLog=[];dpsTotal=0;}}
 function pvpHit(pr,dmg,from,knock,c,crit,quiet){if(NET.on&&!NET.host)return;const tg=pr.pvpOf;if(tg.down||tg.inv>0||!pvpS||pvpS.phase!=='fight'||tg===P)return;
   let d=dmg*.5*(tg.armor>0?.4:1);const now=time;tg.pw=(tg.pw||[]).filter(x=>now-x[0]<1);const used=tg.pw.reduce((a,x)=>a+x[1],0);d=Math.min(d,Math.max(0,tg.max*.4-used));if(d<=0)return;
-  tg.pw.push([now,d]);tg.hp-=d;pr.hp=tg.hp;cmtHit(P,tg,d,crit);
+  tg.pw.push([now,d]);tg.hp-=d;pr.hp=tg.hp;cmtHit(P,tg,d,crit);if(P&&P!==tg){tg.aggro=P;tg.aggroT=time+5;}
   if(P&&P.mods){P.dmg+=d;const ls=(P.rage>0?.15:0)+P.mods.leech;if(ls>0&&!P.down)P.hp=Math.min(P.max,P.hp+d*ls);}
   tg.hurtT=.18;const hp=V(tg.pos.x,1.1+tg.pos.y,tg.pos.z);
   if(!quiet||Math.random()<.3)num(tg.pos,Math.max(1,Math.round(d)),crit?'crit':'pl');flare(hp,c,crit?2.6:1.4,.14);streakBurst(hp,c,crit?12:5,12,.2,.3);sparks(hp,0xff4040,3,6,.4);shake=Math.max(shake,crit?.2:.08);
@@ -2852,8 +2852,9 @@ function aiTick(dt){for(const pl of players){if(!TEAM.ai[pl.idx]||pl.far)continu
     if(pl.down||pvpS.phase!=='fight'){NB.forEach(n=>set(n,false));}
     else{pl.aiT=(pl.aiT||0)-dt;if(pl.aiT<=0){pl.aiT=rnd(.12,.28);NB.forEach(n=>set(n,false));
       let tg=null,bd=1e9;for(const o of players)if(o.team!==pl.team&&!o.down){const d=d2(o.pos,pl.pos);if(d<bd){bd=d;tg=o;}}
+      if(pl.aggro&&!pl.aggro.down&&time<pl.aggroT&&d2(pl.aggro.pos,pl.pos)<34){tg=pl.aggro;bd=d2(tg.pos,pl.pos);}
       if(TEAM.br&&TEAM.sq&&brMates(pl).some(o=>o.down&&!o.brOut&&d2(o.pos,pl.pos)<30)&&!(tg&&bd<5)){brAiWalk(pl,set);continue;}
-      if(TEAM.br&&(!tg||bd>15||(pl.hp<pl.max*.2&&Math.random()<.4)||!brInZone(pl.pos))){brAiWalk(pl,set);if(!(tg&&bd<6))continue;}
+      if(TEAM.br&&(!tg||bd>26||(pl.hp<pl.max*.2&&Math.random()<.4)||(!brInZone(pl.pos)&&bd>8))){brAiWalk(pl,set);if(!(tg&&bd<6))continue;}
       if(tg){const R=aiRange(pl.hero),dx=tg.pos.x-pl.pos.x,dz=tg.pos.z-pl.pos.z,L=Math.hypot(dx,dz)||1;let mx=0,mz=0;
         if(L>R*.85){mx=dx/L;mz=dz/L;}else if(R>6&&L<R*.45){mx=-dx/L;mz=-dz/L;}else if(Math.random()<.35){const sd=Math.random()<.5?1:-1;mx=-dz/L*sd;mz=dx/L*sd;}
         if(pl.hp<pl.max*.25&&R>6&&Math.random()<.5){mx=-dx/L;mz=-dz/L;}
@@ -5903,6 +5904,7 @@ function brTick(dt){const z=BR.zone;if(!z)return;if(BR.mill)BR.mill.rotation.z+=
       for(const[k,v]of[[a,b],[b,a]])if(v.hp<=0&&!v.down){v.hp=0;setCur(k);teamKO(v);setCur(players[TEAM.me]);}}}
   brHud();}
 function brFar(pl,dt){if(pl.down)return;const z=BR.zone;if(!z)return;
+  for(const k in pl.cd)if(pl.cd[k]>0)pl.cd[k]-=dt;if(pl.lock>0)pl.lock-=dt;if(pl.inv>0)pl.inv-=dt;if(pl.stun>0)pl.stun-=dt;
   if((pl.brSqT=(pl.brSqT||0)-dt)<0){pl.brSqT=1;brSquadGoal(pl);}
   if(!pl.brGoal||d2(pl.pos,pl.brGoal)<2.5||(pl.brGoalT=(pl.brGoalT||0)-dt)<0)brPickGoal(pl);
   const dx=pl.brGoal.x-pl.pos.x,dz=pl.brGoal.z-pl.pos.z,L=Math.hypot(dx,dz)||1,sp=(pl.hero.speed||6.5)*.8*dt;pl.pos.x+=dx/L*sp;pl.pos.z+=dz/L*sp;pl.face=Math.atan2(dx,dz);clampA(pl.pos,1);brCollide(pl.pos);brStuck(pl,dt);}

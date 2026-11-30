@@ -509,6 +509,7 @@ body.in-menu #gChip{display:inline-flex}#gChip b{color:#ffcf7a;max-width:8em;ove
 body.touch .lmodes .l2p{display:none}
 @media(max-width:1100px){.lmodes>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.lmodes{gap:6px;flex-direction:column;align-items:stretch}.lmodes>div{width:100%}.lmodes>b{font-size:17px}.lmodes>div{grid-template-columns:repeat(3,minmax(0,1fr))}.lmodes button{padding:8px 4px;font-size:11.5px}.lmodes i{font-size:20px}}
+.mode .mbtn.mp2:not(.on){display:none}.mode .mpx{display:none!important}
 </style>
 </head>
 <body>
@@ -556,7 +557,7 @@ body.touch .lmodes .l2p{display:none}
   <div>
     <h1 class="disp">히어로 아레나</h1>
     <p class="sub">열두 영웅 중 하나를 골라 끝없이 몰려오는 괴물을 막아내세요. 다섯 번째 웨이브마다 보스가 나타납니다.</p>
-    <div class="mode"><button class="mbtn back" id="toLobby">← 버전 선택</button><button class="mbtn on" data-m="1">혼자 하기</button><button class="mbtn" data-m="2">함께 하기 · 2P</button><button class="mbtn" data-m="4">대전 · 2P</button><button class="mbtn" data-m="3">훈련장</button><button class="mbtn net" id="netBtn">온라인 협동</button><button class="mbtn net team" id="teamBtn">3:3 대전</button><button class="mbtn net duel" id="duelBtn">🥊 1:1 랭크전</button><button class="mbtn net ffa" id="ffaBtn">⚔️ 3인 난투</button><button class="mbtn spec" id="specBtn">📺 AI 난투 구경</button><button class="mbtn net brb" id="brBtn">🪂 배틀로얄 50인</button><button class="mbtn net fr" id="frBtn">친구</button><button class="mbtn net rkb" id="rkBtn">🏆 랭킹</button></div>
+    <div class="mode"><button class="mbtn back" id="toLobby">← 버전 선택</button><button class="mbtn on" data-m="1">혼자 하기</button><button class="mbtn mp2" data-m="2">함께 하기 · 2P</button><button class="mbtn mp2" data-m="4">대전 · 2P</button><button class="mbtn" data-m="3">훈련장</button><button class="mbtn net mpx" id="netBtn" hidden>온라인 협동</button><button class="mbtn net team mpx" id="teamBtn" hidden>3:3 대전</button><button class="mbtn net duel mpx" id="duelBtn" hidden>🥊 1:1 랭크전</button><button class="mbtn net ffa mpx" id="ffaBtn" hidden>⚔️ 3인 난투</button><button class="mbtn spec" id="specBtn">📺 AI 난투 구경</button><button class="mbtn net brb mpx" id="brBtn" hidden>🪂 배틀로얄 50인</button><button class="mbtn net fr" id="frBtn">친구</button><button class="mbtn net rkb" id="rkBtn">🏆 랭킹</button></div>
     <div class="keys"><span class="who">1P</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동</span><span><kbd>J</kbd> 기본 공격</span><span><kbd>K</kbd><kbd>L</kbd> 스킬</span><span><kbd>P</kbd> 궁극기</span><span><kbd>Esc</kbd> 일시정지</span></div>
     <div class="keys co"><span class="who w2">2P</span><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 이동</span><span><kbd>1</kbd> 기본 공격</span><span><kbd>2</kbd><kbd>3</kbd> 스킬</span><span><kbd>4</kbd> 궁극기</span><span>숫자패드도 됩니다</span></div>
   </div>
@@ -579,7 +580,7 @@ body.touch .lmodes .l2p{display:none}
   <div class="nrow"><input id="netIn" maxlength="4" placeholder="방 코드" autocomplete="off" spellcheck="false"><button class="btn alt" id="netJoin">입장</button></div>
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
-<div id="verTag">v22.4 · 👥 버전 화면에서 여럿이 하기 · 11월 30일</div>
+<div id="verTag">v22.5 · 👥 여럿이 하기 정리 · 11월 30일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -629,7 +630,7 @@ body.touch .lmodes .l2p{display:none}
   <p class="nsub" style="text-align:center">최대 10초 동안 다른 사람을 기다리고, 빈자리는 AI가 채워요.<br>라운드마다 영웅이 무작위로 바뀌고 부활은 없어요. 먼저 3라운드를 이기면 승리!</p>
   <div class="mcount disp" id="mCount">연결 중</div><div class="mbar"><i id="mBar"></i></div>
   <p id="mMsg" class="nmsg" role="status"></p>
-  <div class="nrow"><button class="btn" id="mAI">AI랑 바로 시작</button><button class="btn alt" id="mCancel">취소</button></div></div></div>
+  <div class="nrow"><button class="btn" id="mAI" hidden>AI랑 바로 시작</button><button class="btn alt" id="mCancel">취소</button></div></div></div>
 <div id="upg" class="center" hidden><div id="upwrap" class="upwrap"></div></div>
 <section id="story" hidden>
   <div class="sthead"><button class="mbtn back" id="stBack">← 버전 선택</button><h1 class="disp" id="stTitle">📖 검은 물결</h1><button class="mbtn" id="stScary">😱 무서운 연출: 켜짐</button></div>
@@ -2685,7 +2686,7 @@ function onNetEvent(d){if(!d)return;switch(d.t){
   case 'chat':if(NET.on&&d.m)showChat(d.n,d.m,typeof d.s==='number'?d.s:null,!!d.emo);break;
   case 'rtc':if(NET.on&&!TEAM)vcOnRtc(d);break;
   case 'in':if(NET.on)netApplyIn(d.m|0,d.s);break;
-  case 'tround':if(!TEAM&&((MATCH&&!MATCH.started)||(DUEL&&DUEL.started)||(FFA&&FFA.lobby)||(BRQ&&BRQ.started))){NET.pend=d;break;}if(NET.on&&!NET.host&&TEAM){TEAM.round=d.r;TEAM.wins=d.w;TEAM.ai=d.ai;if(d.hu)TEAM.human=d.hu;if(d.f!=null)TEAM.field=d.f;if(d.sd!=null)TEAM.seed=d.sd;teamRound(d.ids);}break;
+  case 'tround':if(!TEAM&&((MATCH&&!MATCH.started)||(DUEL&&DUEL.started)||(FFA&&(FFA.lobby||FFA.q))||(BRQ&&BRQ.started))){NET.pend=d;break;}if(NET.on&&!NET.host&&TEAM){TEAM.round=d.r;TEAM.wins=d.w;TEAM.ai=d.ai;if(d.hu)TEAM.human=d.hu;if(d.f!=null)TEAM.field=d.f;if(d.sd!=null)TEAM.seed=d.sd;teamRound(d.ids);}break;
   case 'tend':if(NET.on&&!NET.host&&TEAM&&pvpS&&state==='play'){TEAM.wins=d.wins;pvpS.wins=d.wins;teamEndFx(d.w,d.why);}break;
   case 'tover':if(NET.on&&!NET.host&&TEAM){TEAM.wins=d.w;TEAM.st=d.st;teamShowOver();}break;
   case 'brDeck':if(TEAM&&TEAM.br||BRQ)onBrDeck(d);break;
@@ -2949,7 +2950,7 @@ async function frAuth(name){if(!ACCT)return null;const r=await ask('auth',{uid:A
   if(!r)return null;if(r.ok)frApply(r);else FR.authed=false;return r;}
 function frHook(s){s.on('connect',()=>{frAuth().then(r=>{if(r&&!r.ok&&(r.error==='taken'||r.error==='unknown'))openNick(false,r.error);});});
   s.on('presence',onPresence);s.on('friendReqIn',onFriendReqIn);s.on('friendAccepted',onFriendAccepted);s.on('friendRemoved',d=>{FR.list=FR.list.filter(f=>f.uid!==(d&&d.uid));frSave();frRender();});
-  s.on('giftIn',g=>onGiftIn(g));gHook(s);s.on('duelStart',onDuelStart);s.on('duelRp',duelRpShow);s.on('hostChanged',d=>{if(FFA&&FFA.lobby)ffaHostChanged(d);});s.on('brStart',onBrStart);s.on('brCount',d=>{if(BRQ&&d)BRQ.n=d.n;});s.on('invited',onInvited);s.on('inviteReply',onInviteReply);s.on('kicked',()=>{FR.authed=false;frToast('다른 곳에서 같은 닉네임으로 접속했어요');frRender();});}
+  s.on('giftIn',g=>onGiftIn(g));gHook(s);s.on('duelStart',onDuelStart);s.on('duelRp',duelRpShow);s.on('hostChanged',d=>{if(FFA&&FFA.lobby)ffaHostChanged(d);});s.on('brStart',onBrStart);s.on('ffaStart',onFfaStart);s.on('ffaCount',d=>{if(FFA&&FFA.q&&d)FFA.n=d.n;});s.on('brCount',d=>{if(BRQ&&d)BRQ.n=d.n;});s.on('invited',onInvited);s.on('inviteReply',onInviteReply);s.on('kicked',()=>{FR.authed=false;frToast('다른 곳에서 같은 닉네임으로 접속했어요');frRender();});}
 async function frConnect(){ensureUrl();const s=await netConnect();if(!FR.authed&&ACCT){const r=await frAuth();if(r&&!r.ok&&(r.error==='taken'||r.error==='unknown'))openNick(false,r.error);}return s;}
 function frRender(){const on=FR.list.filter(f=>FR.online[f.uid]).length;$('#frBtn').textContent=(on?`친구 · ${on}명 접속`:'친구')+(FR.reqs.length?` · 요청 ${FR.reqs.length}`:'');
   const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
@@ -5542,7 +5543,7 @@ function dRender(){const b=$('#dBody');b.innerHTML='';b.appendChild(gTabs([['me'
   const I=DU.info,ts=I.tiers||[0,100,250,450,700,1000,1400],t=I.tier,nx=ts[t+1],d=dTier(t);
   b.appendChild(gEl(`<div class="gcard"><div class="gemb t${Math.min(4,1+(t>>1))}" style="--gc:${d[2]}">${d[0]}</div><div class="ginfo"><h3>${d[1]} <span class="gtag">${I.rp} RP</span></h3><small>${I.w}승 ${I.l}패${I.w+I.l?` · 승률 ${Math.round(I.w/(I.w+I.l)*100)}%`:''}</small></div></div>`));
   if(nx!=null)b.appendChild(gEl(gBar('',I.rp-ts[t],nx-ts[t],`다음 등급 ${dTier(t+1)[0]} ${dTier(t+1)[1]}까지 ${nx-I.rp} RP`)));else b.appendChild(gEl(gBar('boss',1,1,'최고 등급!')));
-  b.appendChild(gEl(`<p class="gnote">사람과 붙으면 이기면 <b style="color:#5ad46a">+25 RP</b> (나보다 높은 상대면 더!), 지면 <b style="color:#ff8a7a">-15</b>. 20초 안에 상대가 없으면 AI와 붙어요 (승 +10 / 패 -5). 3판 2선승! 체력은 모두 500이고, 시작할 때 🎰 룰렛으로 필드가 정해져요 (필드마다 능력이 달라요). 경기 중에 나가면 패배로 쳐요. 등급이 처음 오를 때마다 💎 보상!</p>`));
+  b.appendChild(gEl(`<p class="gnote">사람과 붙으면 이기면 <b style="color:#5ad46a">+25 RP</b> (나보다 높은 상대면 더!), 지면 <b style="color:#ff8a7a">-15</b>. 20초 안에 상대가 없으면 AI와 붙어요. <b style="color:#ffd36a">AI한테 이겨도 트로피(RP)는 똑같이 +25 / -15!</b>. 3판 2선승! 체력은 모두 500이고, 시작할 때 🎰 룰렛으로 필드가 정해져요 (필드마다 능력이 달라요). 경기 중에 나가면 패배로 쳐요. 등급이 처음 오를 때마다 💎 보상!</p>`));
   const h=HEROES[focus];const hr=gEl(`<div class="gin" style="align-items:center"><span style="font-weight:700;color:#ffd36a;white-space:nowrap">출전 영웅</span></div>`);
   hr.appendChild(gBtn('◀','alt',()=>{netHeroStep(-1);dRender();}));hr.appendChild(gEl(`<b style="flex:1;text-align:center;font-size:17px">${gEsc(h.name)}</b>`));hr.appendChild(gBtn('▶','alt',()=>{netHeroStep(1);dRender();}));b.appendChild(hr);
   if(DUEL&&!DUEL.started){b.appendChild(gEl(`<div class="mcount disp" id="dCount" style="text-align:center;margin-top:10px">상대 찾는 중…</div>`));b.appendChild(gEl('<div class="mbar"><i id="dBar"></i></div>'));b.appendChild(gBtn('취소','alt gbig',()=>{dCancel();dRender();}));}
@@ -5608,15 +5609,17 @@ function fieldHz(k,x,z,auth){const q=V(x,0,z),c=k==='met'?0xff6a2a:0xfff26a;tele
 let FFA=null;
 function ffaRandHero(){return pick(ALLH.filter(h=>!h.story)).id;}
 function openFfa(){if(!ACCT)return needAcct(openFfa);FFA={lobby:false,players:[],code:''};$('#ffa').hidden=false;ffaRender();}
-function closeFfa(){if(FFA&&FFA.lobby){netLeaveRoom();}FFA=null;$('#ffa').hidden=true;idleT=0;}
+function closeFfa(){if(FFA&&FFA.q)ffaQCancel();if(FFA&&FFA.lobby){netLeaveRoom();}FFA=null;$('#ffa').hidden=true;idleT=0;}
 function ffaMsg(t){const el=$('#fMsg');if(el)el.textContent=t;}
 function ffaRender(){const b=$('#fBody');b.innerHTML='';const h=HEROES[focus];
-  b.appendChild(gEl('<p class="gnote">셋이 한꺼번에 싸워서 <b>마지막까지 살아남는 사람</b>이 라운드 승리! 먼저 <b>3라운드</b>를 이기면 우승이에요. 편먹었다가 배신해도 돼요 😏 빈자리는 AI가 채워요.</p>'));
+  b.appendChild(gEl('<p class="gnote">셋이 한꺼번에 싸워서 <b>마지막까지 살아남는 사람</b>이 라운드 승리! 🔍 빠른 매칭은 15초 동안 사람을 찾고 없으면 AI가 들어와요. 먼저 <b>3라운드</b>를 이기면 우승이에요. 편먹었다가 배신해도 돼요 😏 빈자리는 AI가 채워요.</p>'));
   const hr=gEl('<div class="gin" style="align-items:center"><span style="font-weight:700;color:#ffd36a;white-space:nowrap">내 영웅</span></div>');
   if(!FFA.lobby){hr.appendChild(gBtn('◀','alt',()=>{netHeroStep(-1);ffaRender();}));}
   hr.appendChild(gEl(`<b style="flex:1;text-align:center;font-size:17px">${gEsc(h.name)}</b>`));if(!FFA.lobby)hr.appendChild(gBtn('▶','alt',()=>{netHeroStep(1);ffaRender();}));b.appendChild(hr);
   if(!FFA.lobby){
-    b.appendChild(gBtn('🏠 방 만들기 (친구 초대)','gbig',ffaCreate));
+    if(FFA.q){b.appendChild(gEl(`<div class="mcount disp" id="fqCount" style="text-align:center;margin-top:10px">찾는 중…</div>`));b.appendChild(gEl('<div class="mbar"><i id="fqBar"></i></div>'));b.appendChild(gBtn('취소','alt gbig',ffaQCancel));b.appendChild(gEl('<p id="fMsg" class="nsub" style="text-align:center;min-height:1.4em"></p>'));return;}
+    b.appendChild(gBtn('🔍 빠른 매칭 (최대 15초 · 빈자리는 AI)','gbig',ffaQueue));
+    b.appendChild(gBtn('🏠 방 만들기 (친구 초대)','alt gbig',ffaCreate));
     const row=gEl('<div class="gin"><input id="fCode" maxlength="4" placeholder="방 코드 4글자" autocomplete="off" spellcheck="false" style="text-transform:uppercase;min-height:44px;border-radius:10px;background:#151b28;color:#fff;border:1px solid #3d4860;font:700 18px monospace;padding:0 12px;letter-spacing:4px"></div>');
     const inp=row.querySelector('input');inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ffaJoin();};row.appendChild(gBtn('들어가기','',ffaJoin));b.appendChild(row);
     b.appendChild(gBtn('🤖 AI 둘이랑 바로 하기','alt gbig',ffaSolo));}
@@ -5646,6 +5649,15 @@ function ffaBegin(d){if(!FFA)FFA={};FFA.lobby=false;$('#ffa').hidden=true;$('#me
   TEAM_NAMES={};for(const k in d.names)TEAM_NAMES[k]=cleanName(d.names[k]);
   teamBegin(slot,Object.values(d.slots),{n:3,ffa:true,heroes:d.heroes});TEAM.sids=d.slots;TEAM.hostSid=d.host;
   if(!NET.host&&NET.pend){const pd=NET.pend;NET.pend=null;onNetEvent(pd);}}
+async function ffaQueue(){const my=FFA;my.q=true;my.until=performance.now()+15000;my.n=1;ffaRender();ffaMsg('서버에 연결하는 중…');
+  try{ensureUrl();const s=await netConnect();const r=await new Promise(res=>{const t=setTimeout(()=>res(null),6000);s.emit('ffaQueue',{name:savedName(),hero:HEROES[focus].id},x=>{clearTimeout(t);res(x);});});
+    if(FFA!==my||!my.q)return;if(!r||!r.ok){my.q=false;ffaRender();ffaMsg('서버가 난투 매칭을 모르는 것 같아요. 서버(server.js)를 새 버전으로 바꿔 주세요.');return;}
+    my.until=performance.now()+(r.wait||15000);my.n=r.n||1;ffaMsg('다른 사람을 기다리는 중… 빈자리는 AI가 채워요!');}
+  catch(e){if(FFA===my){my.q=false;ffaRender();ffaMsg('서버에 연결하지 못했어요.');}}}
+function ffaQCancel(){if(NET.sock&&NET.sock.connected)NET.sock.emit('ffaCancel');if(FFA)FFA.q=false;ffaRender();}
+setInterval(()=>{if(!FFA||!FFA.q||$('#ffa').hidden)return;const r=Math.max(0,FFA.until-performance.now()),el=$('#fqCount'),bar=$('#fqBar');if(el)el.textContent=`${FFA.n}명 모임 · ${Math.ceil(r/1000)}초`;if(bar)bar.style.width=(100-r/150)+'%';},100);
+function onFfaStart(d){if(!FFA||!FFA.q)return;FFA.q=false;const hs=[];for(const sid in d.slots){const h=d.heroes&&d.heroes[sid];hs[d.slots[sid]]=ALLH.some(x=>x.id===h&&!x.story)?h:ffaRandHero();}for(let i=0;i<3;i++)if(!hs[i])hs[i]=ffaRandHero();
+  NET.code=d.code;ffaBegin({slots:d.slots,names:d.names,heroes:hs,host:d.host});}
 function ffaSolo(){if(FFA&&FFA.lobby)netLeaveRoom();FFA={lobby:false};$('#ffa').hidden=true;$('#menu').hidden=true;TEAM_NAMES={};NET.on=false;NET.team=false;
   teamBegin(0,[0],{n:3,ffa:true,heroes:[HEROES[focus].id,ffaRandHero(),ffaRandHero()]});}
 function teamScoreHTML(){if(TEAM.br)return `${players.filter(p=>!p.down).length}명`;return TEAM.wins.map((w,i)=>`<span style="color:${TCOL[i]}">${w}</span>`).join(' : ');}

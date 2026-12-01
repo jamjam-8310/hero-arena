@@ -595,7 +595,7 @@ body.touch .lmodes .l2p{display:none}
   <p id="netMsg" class="nmsg" role="status"></p>
   <button class="btn alt" id="netClose">닫기</button></div></div>
 <button id="bgmBtn" type="button">🔊 음악 켜짐</button>
-<div id="verTag">v24.6 · 🎵 배경음악 · 12월 1일</div>
+<div id="verTag">v24.7 · ❤️ 배틀로얄 체력 3배 · 12월 1일</div>
 <button id="diaChip" type="button" aria-label="전리품 상점">💎 <b id="diaT">0</b> <span>상점</span></button>
 <button id="gChip" type="button" aria-label="길드">🏰 <b id="gChipT">길드</b></button><div id="gToast" role="status"></div>
 <div id="diaPop" aria-live="polite"></div>
@@ -5956,7 +5956,7 @@ function brDeckUi(b){const d=brDeckLoad(),lock=!!BRQ;
     g.appendChild(el);});
   b.appendChild(g);
   if(!lock){const row=gEl('<div class="gin"></div>');const r1=gBtn('🎲 빈칸 랜덤 채우기','alt',()=>{brDeckSave(brDeckFill(brDeckLoad()));brPanelRender();});const r2=gBtn('🗑️ 비우기','alt',()=>{brDeckSave([]);brPanelRender();});r1.style.flex=r2.style.flex='1';row.append(r1,r2);b.appendChild(row);}}
-function brApplyDeck(pl,deck){if(!pl||pl.brCardsOn)return[];const got=[];for(const i of deck){const c=UPG[i];if(!c)continue;try{c.f(pl);}catch(e){}got.push(c);}pl.hp=pl.max;pl.brCardsOn=true;return got;}
+const BR_HPM=3;function brApplyDeck(pl,deck){if(!pl||pl.brCardsOn)return[];pl.max=Math.round(pl.max*BR_HPM);const got=[];for(const i of deck){const c=UPG[i];if(!c)continue;try{c.f(pl);}catch(e){}got.push(c);}pl.hp=pl.max;pl.brCardsOn=true;return got;}
 function brSeedDeck(idx){const cr=mulberry(TEAM.seed+idx*101+3),d=[];let guard=0;while(d.length<10&&guard++<300){const i=Math.floor(cr()*UPG.length);if(brDeckCount(d,i)<BR_DECK_MAX)d.push(i);}return d;}
 function onBrDeck(d){if(!d||!Array.isArray(d.d))return;const deck=d.d.filter(i=>Number.isInteger(i)&&i>=0&&i<UPG.length).slice(0,10);BR.decks[d.s]=deck;
   if(TEAM&&TEAM.br&&players[d.s]&&!players[d.s].brCardsOn&&d.s!==TEAM.me)brApplyDeck(players[d.s],deck);}
